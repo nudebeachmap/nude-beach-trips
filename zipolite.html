@@ -742,7 +742,7 @@
         <div class="price"><span>TOTAL (4 NIGHTS)</span>$885</div>
         <div class="per-person">$443/pp (sharing)</div>
       </div>
-      <a class="btn open-application" href="mailto:admin@nudebeachmap.com?subject=Zipolite%202027%20booking%20request%20%E2%80%93%20Private%20Cabin%20%28Private%20Bathroom%29&amp;body=Hi%20Matt%20and%20Megan%2C%0A%0AI%20would%20like%20to%20book%20the%20Private%20Cabin%20%28Private%20Bathroom%29%20for%20January%2024%E2%80%9328%2C%202027.%0A%0AName%3A%0ANumber%20of%20guests%3A%0A%0AThanks%21">Request booking</a>
+      <button type="button" class="btn open-application">Secure It</button>
     </div>
   </div>
 </div>
@@ -758,7 +758,7 @@
                   <div class="room-desc">The budget adventurer option. 2 Double beds, fan only. <strong>Shared external bathroom.</strong> Safe and Desk included. Sleeps 4</div>
                   <div class="room-meta">
                     <div><div class="price"><span>TOTAL (4 NIGHTS)</span>$830</div><div class="per-person">$208/pp (sharing)</div></div>
-                    <a class="btn open-application" href="mailto:admin@nudebeachmap.com?subject=Zipolite%202027%20booking%20request%20%E2%80%93%20Private%20Cabin%20%28Shared%20Bathroom%29&amp;body=Hi%20Matt%20and%20Megan%2C%0A%0AI%20would%20like%20to%20book%20the%20Private%20Cabin%20%28Shared%20Bathroom%29%20for%20January%2024%E2%80%9328%2C%202027.%0A%0AName%3A%0ANumber%20of%20guests%3A%0A%0AThanks%21">Request booking</a>
+                    <button type="button" class="btn open-application">Secure It</button>
                   </div>
                 </div>
               </div>
@@ -1213,6 +1213,17 @@
 </footer>
 
 <!-- ===== Respect Policy Modal ===== -->
+<!-- ===== Apply Modal ===== -->
+<dialog class="dialog" id="applicationModal" aria-label="Apply for Invitation">
+  <div class="dialog-header">
+    <strong>Apply for Invitation</strong>
+    <button type="button" class="close-btn" data-close="applicationModal">Close</button>
+  </div>
+  <div class="dialog-body">
+    <iframe id="JotFormIFrame-253504449025050" title="Nude Beach Application" src="about:blank" style="width:100%;height:100%;border:none;"></iframe>
+  </div>
+</dialog>
+
 <dialog class="policy" id="policyDialog" aria-labelledby="policyTitle">
   <div class="policy-header">
     <strong id="policyTitle">Nude Beach Trips Respect Policy</strong>
@@ -1309,6 +1320,24 @@
 </div>
 
 <script>
+  // --- APPLY MODAL & PRE-FILL LOGIC ---
+  const applicationModal = document.getElementById('applicationModal');
+  const applicationFrame = document.getElementById('JotFormIFrame-253504449025050');
+  const applicationRooms = {
+    cabin: 'Private Cabin (Pool View) $885',
+    shared_cabin: 'Rustic Cabin (Pool View w/ shared bathroom) $830'
+  };
+  document.querySelectorAll('.open-application').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const room = applicationRooms[btn.closest('.room-card')?.dataset.room];
+      if (!room) return;
+      applicationFrame.src = 'https://form.jotform.com/253504449025050?inline=true&roomPreference=' + encodeURIComponent(room);
+      applicationModal.showModal();
+    });
+  });
+
   // --- ACCORDION LOGIC (Rooms) ---
   document.querySelectorAll('.accordion-header').forEach(header => {
     header.addEventListener('click', () => {
@@ -1345,7 +1374,7 @@
   });
 
   // Close dialogs when clicking backdrop
-  ['policyDialog','cancelDialog','privacyDialog','liabilityDialog','termsDialog'].forEach(id=>{
+  ['policyDialog','cancelDialog','privacyDialog','liabilityDialog','applicationModal','termsDialog'].forEach(id=>{
     const d = document.getElementById(id);
     if(!d) return;
     d.addEventListener('click', (e)=>{ if(e.target === d) d.close(); });
