@@ -309,6 +309,40 @@
     transition:transform 0.2s ease;
   }
   .cta-big:hover{transform:scale(1.05);background:#fff}
+
+  /* ===== Guest reviews ===== */
+  .guest-reviews{padding:clamp(52px,7vw,86px) 0;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+  .guest-reviews-inner{max-width:820px;margin:0 auto;padding:0 20px}
+  .guest-reviews-kicker{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 12px}
+  .guest-reviews h2{font-family:"Playfair Display",Georgia,serif;color:var(--sun);font-size:clamp(2rem,4.5vw,3rem);margin:0 0 12px;line-height:1.15}
+  .guest-reviews-intro{color:#d9e2ea;margin:0 auto 24px;max-width:580px;line-height:1.6}
+  .guest-review-widget{display:inline-block;max-width:100%;background:#fff;color:#0b2a3d;border-radius:12px;padding:7px 14px;margin:0 auto 22px;overflow:hidden;pointer-events:none;user-select:none;vertical-align:middle}
+  .guest-review-widget *{pointer-events:none!important}
+  .guest-review-widget iframe{max-width:100%;border:0;vertical-align:middle}
+  .guest-review-widget:not(:has(iframe)):not(:has(a)):not(:has(img)):not(:has(svg)){padding:0;margin:0;background:transparent}
+  .guest-review-shell{position:relative;background:linear-gradient(140deg,rgba(12,186,180,.10),rgba(255,255,255,.035) 50%,rgba(248,192,20,.055));border:1px solid rgba(255,255,255,.17);border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 18px 50px rgba(0,0,0,.2)}
+  .guest-review-mark{font-family:Georgia,serif;font-size:76px;color:var(--teal);line-height:.75;margin:0 0 6px;opacity:.7}
+  .guest-review-slide{margin:0;padding:0 0 15px;align-self:center}
+  .guest-review-slide blockquote{margin:0 auto 22px;max-width:660px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:clamp(1.05rem,2.1vw,1.23rem);line-height:1.75;font-weight:400}
+  .guest-review-name{font-weight:800;font-size:1rem;color:#fff;margin:0}
+  .guest-review-stars{color:var(--sun);font-size:1.15rem;letter-spacing:.18em;line-height:1.4;margin-top:5px}
+  .guest-review-track.is-ready{display:grid}
+  .guest-review-track.is-ready .guest-review-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;pointer-events:none}
+  .guest-review-track.is-ready .guest-review-slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
+  .guest-review-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .guest-review-controls[hidden]{display:none}
+  .guest-review-arrow,.guest-review-pause{font:inherit;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;cursor:pointer;min-width:40px;min-height:40px;padding:6px 12px}
+  .guest-review-arrow{font-size:1.15rem}
+  .guest-review-pause{font-size:.78rem}
+  .guest-review-dots{display:flex;align-items:center;gap:4px}
+  .guest-review-dot{padding:0;min-width:24px;height:30px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+  .guest-review-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.36);transition:background .2s,transform .2s}
+  .guest-review-dot[aria-current="true"]::after{background:var(--sun);transform:scale(1.3)}
+  .guest-review-controls button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+  .guest-review-arrow:hover,.guest-review-pause:hover{background:rgba(255,255,255,.16)}
+  @media(max-width:480px){.guest-review-shell{border-radius:18px;padding:28px 18px}.guest-review-controls{gap:6px}.guest-review-dot{min-width:21px}}
+  @media(prefers-reduced-motion:reduce){.guest-review-track.is-ready .guest-review-slide,.guest-review-dot::after{transition:none}}
+
 </style>
 </head>
 
@@ -360,6 +394,54 @@
     <div class="cta-box">
       <button id="open-newsletter" class="cta-big">Get on the list</button>
       <p style="margin-top:12px; font-size: 0.9rem; opacity:0.7">Spots are limited on our trips and events. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Guest review carousel -->
+<section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-title" data-guest-reviews>
+  <div class="guest-reviews-inner">
+    <p class="guest-reviews-kicker">Real people. Real experiences.</p>
+    <h2 id="guest-reviews-title">A Few Words From Our Guests</h2>
+    <p class="guest-reviews-intro">Here’s what people who’ve joined us on our trips and events have had to say.</p>
+    <div class="guest-review-widget" inert aria-hidden="true">
+      <div><script src="https://cdn.wetravel.com/widgets/embed_reviews.js" id="wetravel_review_widget" data-env="https://www.wetravel.com" data-version="v0.3" data-userslug="nude-beach-map" data-uid="2170386" data-showstars="true" data-showcount="false" data-name="WeTravel Review Widget"></script></div>
+    </div>
+    <div class="guest-review-shell" role="region" aria-label="Guest testimonials" aria-roledescription="carousel">
+      <div class="guest-review-mark" aria-hidden="true">“</div>
+      <div class="guest-review-track">
+        <figure class="guest-review-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 6">
+          <blockquote>“We had a great time at AetherHaus for the newbie nude night. The staff at AetherHaus were friendly, kind and welcoming to our group.  Matt and Megan were fantastic hosts as always.”</blockquote>
+          <figcaption><div class="guest-review-name">Colleen A</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+        <figure class="guest-review-slide" role="group" aria-roledescription="slide" aria-label="2 of 6">
+          <blockquote>“A wonderful experience; the venue and the event were incredible, beautify people. The customer service was excellent, and the organizers were top-notch. Thank you to AetherHaus and Megan, Matt &amp; Jamie, the Nude Beach Trips team.”</blockquote>
+          <figcaption><div class="guest-review-name">Juan L</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+        <figure class="guest-review-slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
+          <blockquote>“A fantastic evening with wonderful people. The night was well organized and the inclusive atmosphere made it really easy for newbies to settle in. Looking forward to the next one!”</blockquote>
+          <figcaption><div class="guest-review-name">Russell D</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+        <figure class="guest-review-slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
+          <blockquote>“We had an amazing time! The whole experience was incredible, very welcoming, awesome atmosphere. Thank you Matt and Megan for putting on a great event. We look forward to next years adventure!”</blockquote>
+          <figcaption><div class="guest-review-name">Steph L</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+        <figure class="guest-review-slide" role="group" aria-roledescription="slide" aria-label="5 of 6">
+          <blockquote>“I had an awesome time on the boat, surrounded by spectacular views of nature and wonderfully respectful, free-spirited people. Everyone was so comfortable and welcoming with one another, which made the experience even more enjoyable. Given the chance, I would absolutely do it again. Kudos to the organizers for putting together such a fantastic experience!”</blockquote>
+          <figcaption><div class="guest-review-name">Nyasha H</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+        <figure class="guest-review-slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
+          <blockquote>“We had a wonderful time with fantastic people, a beautiful atmosphere, great music, a very talented DJ, and of course the organizers were top-notch. I think it would have been great if it had lasted a little longer.”</blockquote>
+          <figcaption><div class="guest-review-name">Juan L</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div></figcaption>
+        </figure>
+      </div>
+      <div class="guest-review-controls" hidden>
+        <button class="guest-review-arrow" type="button" data-review-prev aria-label="Previous review">‹</button>
+        <div class="guest-review-dots" aria-label="Choose a review"></div>
+        <button class="guest-review-arrow" type="button" data-review-next aria-label="Next review">›</button>
+        <button class="guest-review-pause" type="button" aria-label="Pause rotating reviews">Pause</button>
+      </div>
     </div>
   </div>
 </section>
@@ -702,5 +784,62 @@
     });
   })();
 </script>
+
+<script>
+(function(){
+  const root=document.querySelector('[data-guest-reviews]');
+  if(!root) return;
+  const widget=root.querySelector('.guest-review-widget');
+  // The official rating embed is display-only; never provide an outbound review link.
+  if(widget){
+    const disableLinks=()=>{
+      widget.querySelectorAll('a').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('tabindex','-1');});
+      widget.querySelectorAll('iframe').forEach(frame=>{frame.setAttribute('tabindex','-1');frame.setAttribute('aria-hidden','true');});
+    };
+    disableLinks();
+    new MutationObserver(disableLinks).observe(widget,{childList:true,subtree:true});
+    widget.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();},true);
+  }
+  const track=root.querySelector('.guest-review-track');
+  const slides=Array.from(track.querySelectorAll('.guest-review-slide'));
+  const controls=root.querySelector('.guest-review-controls');
+  const dots=root.querySelector('.guest-review-dots');
+  const pause=root.querySelector('.guest-review-pause');
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0,timer=null,paused=media.matches,hover=false,focus=false;
+  if(slides.length<2) return;
+  const buttons=slides.map((slide,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='guest-review-dot';
+    b.setAttribute('aria-label','Show review '+(i+1)+' of '+slides.length);
+    b.addEventListener('click',()=>{show(i);restart();});
+    dots.appendChild(b);return b;
+  });
+  function show(n){
+    index=(n+slides.length)%slides.length;
+    slides.forEach((s,i)=>{s.classList.toggle('is-active',i===index);s.setAttribute('aria-hidden',String(i!==index));});
+    buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+  }
+  function restart(){
+    clearTimeout(timer);
+    if(paused||hover||focus||document.hidden) return;
+    const words=slides[index].querySelector('blockquote').textContent.trim().split(/\s+/).length;
+    timer=setTimeout(()=>{show(index+1);restart();},Math.max(9000,words*320));
+  }
+  function syncPause(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play rotating reviews':'Pause rotating reviews');}
+  root.querySelector('[data-review-prev]').addEventListener('click',()=>{show(index-1);restart();});
+  root.querySelector('[data-review-next]').addEventListener('click',()=>{show(index+1);restart();});
+  pause.addEventListener('click',()=>{paused=!paused;syncPause();restart();});
+  const shell=root.querySelector('.guest-review-shell');
+  shell.addEventListener('mouseenter',()=>{hover=true;restart();});
+  shell.addEventListener('mouseleave',()=>{hover=false;restart();});
+  shell.addEventListener('focusin',()=>{focus=true;restart();});
+  shell.addEventListener('focusout',e=>{if(!shell.contains(e.relatedTarget)){focus=false;restart();}});
+  document.addEventListener('visibilitychange',restart);
+  if(media.addEventListener) media.addEventListener('change',e=>{if(e.matches){paused=true;syncPause();restart();}});
+  track.classList.add('is-ready');controls.hidden=false;show(0);syncPause();restart();
+})();
+</script>
+
 </body>
 </html>
