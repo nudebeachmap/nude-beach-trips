@@ -51,10 +51,6 @@ nav a:hover,.under:hover{color:var(--blue);text-decoration:underline}
 .pitch{padding:clamp(54px,7vh,100px) var(--pad);text-shadow:0 2px 18px #00184038}
 .hero .btn{background:var(--paper);color:var(--blue);text-shadow:none}
 .hero .btn:hover{background:#ffddaa}
-#film{position:absolute;bottom:28px;right:var(--pad);height:48px;width:48px;display:grid;place-items:center;background:#08173280;color:white;border-radius:50%;border:1px solid #fff9}
-#film:hover{background:var(--blue)}
-#film::before{content:"";display:block;border:solid currentColor;border-width:0 4px;width:6px;height:16px;box-sizing:content-box}
-#film[data-paused]::before{width:0;height:0;border-width:9px 0 9px 14px;border-color:transparent transparent transparent currentColor;margin-left:3px}
 .tag{font-size:12px;line-height:1.45;font-weight:800;letter-spacing:.135em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .rule{width:36px;height:3px;background:var(--orange)}
 h1{font-size:clamp(62px,8.3vw,148px);color:var(--paper);line-height:.94;letter-spacing:-.064em;word-spacing:.04em;margin:24px 0 30px;text-wrap:nowrap}
@@ -128,7 +124,6 @@ dialog::backdrop{background:#081535bb}
   .hero::before{background:linear-gradient(0deg,#071934e3 0%,#091b38a6 43%,#091b3812 96%)}
   .pitch{padding:110px 5% 40px}h1{font-size:clamp(42px,14vw,92px);margin:17px 0 22px}
   .intro{max-width:520px;font-size:17px}.actions{margin-top:23px}
-  #film{bottom:43px;right:5%;width:44px;height:44px}
   .head,.signup .wrap{align-items:start;flex-direction:column}.head{margin-bottom:20px}.filters button{font-size:14px;padding:10px 17px}
   #board{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:34px}.footer-bottom{text-align:left}
 }
@@ -181,7 +176,6 @@ dialog::backdrop{background:#081535bb}
     <div class="actions"><a class="btn" href="#dates">See upcoming trips <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <button id="film" type="button" hidden aria-controls="splash" data-paused aria-label="Play background video"></button>
 </section>
 <section id="dates" class="wrap block">
   <div class="head"><div><p class="tag">On the calendar</p><h2>Trips &amp; events</h2></div>
@@ -466,29 +460,17 @@ dialog::backdrop{background:#081535bb}
   });
   // Request autoplay only when the visitor allows motion.
   const film = document.getElementById('splash');
-  const control = document.getElementById('film');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let intended = !reduced.matches;
   let inView = true;
   film.muted = true;
-  function syncFilm(){
-    control.hidden = !!film.error;
-    control.toggleAttribute('data-paused',film.paused);
-    control.setAttribute('aria-label',film.paused ? 'Play background video' : 'Pause background video');
-  }
   function updateFilm(){
-    if (intended && inView && !document.hidden) {
-      film.play().catch(syncFilm);
+    if (!reduced.matches && inView && !document.hidden) {
+      film.play().catch(()=>{ /* Keep the poster when autoplay is blocked. */ });
     } else {
       film.pause();
     }
-    syncFilm();
   }
-  ['playing','pause','error'].forEach(event=>film.addEventListener(event,syncFilm));
-  control.addEventListener('click',()=>{ intended = film.paused; updateFilm(); });
-  if (reduced.addEventListener) reduced.addEventListener('change',event=>{
-    if (event.matches) { intended = false; updateFilm(); }
-  });
+  if (reduced.addEventListener) reduced.addEventListener('change',updateFilm);
   document.addEventListener('visibilitychange',updateFilm);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{
