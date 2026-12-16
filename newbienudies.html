@@ -20,318 +20,169 @@
 <meta name="twitter:description" content="Three new dates: January 9, February 20 and March 20. Join us for a private clothing-optional sauna experience in Vancouver.">
 <meta name="twitter:image" content="https://www.nudebeachtrips.com/assets/Aether02.jpg">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/gif" href="assets/nude-beach-map-logo.gif">
 
 <style>
-  :root{
-    --ink:#26150e; --teal:#0cbab4; --sun:#f8c014; --amber:#e49d25; --white:#ffffff;
-    --bgBase:#0b2a3d;
-    --line:rgba(255,255,255,.22);
-    --muted:#d9e2ea;
-    --urgent:#d88b1c;
-    --urgent-dark:#b86e12;
-  }
+:root{--blue:#193dac;--ink:#132447;--paper:#fffaf0;--orange:#ff642f;--line:#d8d7ca;--sun:#ffce65;--pad:max(5vw,calc((100vw - 1360px)/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 Inter,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;padding:0}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #fd752f;outline-offset:4px}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+h2{font-size:clamp(40px,4.35vw,72px);color:var(--blue)}
+img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(90%,1360px);margin-inline:auto}
+.skip{position:fixed;left:12px;top:-90px;background:white;padding:14px;z-index:8}
+.skip:focus{top:12px}
+.mast,.mast nav,.actions,.btn,.head,.filters,.line,.signup .wrap,.footer-top,.footer-bottom,.footer-bottom-slab,.footer-links,.policy-header{display:flex;align-items:center}
+.mast,.head,.line,.signup .wrap,.footer-top,.footer-bottom-slab,.policy-header{justify-content:space-between}
+.mast{min-height:88px;gap:22px}
+.brand img{object-fit:contain}
+.mast nav{gap:clamp(20px,3vw,52px);margin-left:auto;margin-right:2vw}
+nav a,.btn,.under,.filters button{font-size:15px;font-weight:700;text-decoration:none}
+nav a:hover,.under:hover{color:var(--blue);text-decoration:underline}
+.btn{justify-content:center;gap:16px;padding:15px 23px;border-radius:40px;background:var(--blue);color:white;line-height:1.3;width:fit-content;white-space:nowrap;transition:background .2s}
+.btn span,.go{font:400 23px/1 Arial}
+.btn:hover{background:#0d287f}
+.mast .btn{padding:11px 20px}
+.footer-top,.footer-links,.footer-bottom-slab,.footer-bottom{flex-wrap:wrap;gap:14px 24px}
+.footer-bottom-slab{border-top:1px solid var(--line);margin-top:25px;padding-top:22px;font-size:13px}
+.footer-bottom{max-width:315px;text-align:right;flex-wrap:nowrap;gap:15px}
+.inf-logo{flex:none;width:65px}
+dialog{border:0;border-radius:16px;background:var(--paper);color:var(--ink);width:min(92%,650px);max-height:86dvh;padding:28px;box-shadow:0 20px 80px #0c193740}
+dialog::backdrop{background:#081535bb}
+.policy-header{gap:15px;font-size:20px;color:var(--blue)}
+.policy-body p{margin:15px 0}
+.policy-body hr{border-color:var(--line)!important}
+:root{--muted:#414f68;--sun:#1743ad}
+.mast .back{margin-right:auto;text-decoration:none;font-size:15px;font-weight:700}
+.splash{position:relative;isolation:isolate;background:#132447;color:white;display:grid;align-items:center;min-height:clamp(475px,42vw,680px);padding-block:70px}
+.hero-slide,.splash:after{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s}
+.hero-slide.active{opacity:1}
+.splash:after{content:"";z-index:-1;opacity:1;background:linear-gradient(90deg,#071932d9,#061e3966 52%,transparent 90%),linear-gradient(0deg,#091c3138,transparent)}
+.stamp,.facts dt,.date-kicker,.tour-price,.guest-reviews-kicker,.price span{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+.stamp{display:flex;align-items:center;gap:12px;color:#fff3d9}
+.stamp svg{color:#ffaf53;flex:none}
+h1{font-size:clamp(64px,8.35vw,143px);line-height:1;letter-spacing:-.068em;margin:16px 0 22px}
+h1 span{color:var(--orange)}
+.splash p{font-size:clamp(18px,1.42vw,23px);max-width:530px;text-wrap:pretty;line-height:1.48;font-weight:500}
+.actions{margin-top:32px;gap:24px;flex-wrap:wrap}
+.actions .btn{background:var(--paper);color:var(--ink)}
+.actions .btn:hover{background:#ffce65}
+.actions a+a{text-decoration:underline;text-underline-offset:6px;font-weight:700}
+.ribbon{background:#ffebce}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-block:0;padding:30px 0}
+.facts div+div{padding-left:clamp(16px,3vw,55px);border-left:1px solid #dfcbb0}
+.facts dd{margin:4px 0 0;font-size:clamp(17px,1.5vw,24px);letter-spacing:-.035em;font-weight:700;line-height:1.2}
+.section,.guest-reviews{padding-block:clamp(44px,5vw,82px)}
+.section.wrap,.section .wrap{max-width:1150px}
+.sep{border-top:1px solid var(--line)}
+.bg-dark{background:#e8efff}
+.text-container{text-align:center}
+.text-container>p,.panel,.faq-list,.faq-wrap{max-width:820px;margin-inline:auto}
+h2{font-size:clamp(36px,3.8vw,60px);margin-bottom:22px}
+h3,.room-title{font-weight:800;font-size:clamp(25px,2vw,34px);line-height:1.1;letter-spacing:-.04em;margin-bottom:14px}
+.panel{text-align:left}
+.panel p+p,.policy-body p+p{margin-top:16px}
+.float-badge,.respect-trigger,footer a{font-weight:700;color:var(--blue);text-decoration:underline}
+.strip,.ticket-grid,.amenities-grid,.room-grid,.tour-grid,.hosts-grid,.newbie-grid,.yacht-grid{display:grid;gap:clamp(16px,1.7vw,30px);grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px}
+.strip img,.host-img,.newbie-img img,.yacht-img img,.room-media img,.tour-img{width:100%;aspect-ratio:1.48;object-fit:cover;border-radius:18px}
+.hosts-grid,.newbie-grid,.yacht-grid,.room-grid,.tour-grid,.hosts-grid .amenities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.newbie-img img,.yacht-img img,.host-img{height:100%;max-height:540px;aspect-ratio:1.2}
+.newbie-card,.yacht-card,.hosts-grid>div{align-self:center;padding:18px}
+.hosts-grid .amenities-grid{gap:10px;font-size:14px;font-weight:700}
+.check,li::marker{color:#d94a14}
+ul{padding-left:22px}
+li+li{margin-top:10px}
+.ticket-card,.tour-card,.room-card,.bg-dark .amenities-grid>div{display:flex;flex-direction:column;background:#fff;border:1px solid #13244724;border-radius:18px;overflow:hidden;text-align:left}
+.bg-dark .amenities-grid>div{background:white!important}
+.bg-dark .amenities-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+.bg-dark h3{letter-spacing:-.025em}
+.ticket-card,.tour-content,.room-details{padding:clamp(18px,2.15vw,36px)}
+.ticket-card:target{outline:3px solid var(--orange)}
+.ticket-card h3{font-size:clamp(30px,2.7vw,44px);margin:12px 0}
+.ticket-card:last-child{background:#ffebce}
+.ticket-meta{padding:16px 0;margin-top:auto}
+.ticket-price,.price{font-size:32px;font-weight:800;line-height:1.3;letter-spacing:-.045em}
+.ticket-price{border-top:1px solid var(--line);padding-top:18px}
+.ticket-price small,.fine,.per-person,.acc-subtitle,.sold-note{font-size:14px;letter-spacing:0;color:var(--muted)}
+.apply-btn{display:block;text-align:center;font-weight:700;color:white;background:var(--blue);border-radius:44px;padding:14px 8px;text-decoration:none;margin-top:22px}
+.apply-btn:hover{background:#0d287f}
+.ticket-member{text-align:center;margin:24px auto 0}
+.room-media{position:relative;cursor:zoom-in}
+.room-media img,.tour-img{border-radius:0;aspect-ratio:1.8}
+.gallery-icon,.limited-badge,.sold-badge{position:absolute;left:16px;top:16px;background:#ffebce;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.gallery-icon{inset:auto 16px 16px auto;background:#132447df;color:white}
+.room-details{display:flex;flex-direction:column;flex:1}
+.room-desc{margin-bottom:22px}
+.room-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
+.price span,.acc-subtitle{display:block}
+.sold-out-btn{background:#e8ebef;color:#435470;cursor:default}
+.tour-price{display:block;margin-bottom:12px}
+.marquee-track{display:flex;gap:12px;overflow-x:auto;padding:0 5vw 16px;scroll-snap-type:x proximity}
+.marquee-track img{height:clamp(200px,21vw,320px);border-radius:14px;scroll-snap-align:center}
+.accordion-list{margin-top:30px}
+.faq-header,.accordion-header,.application-header,.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:18px;line-height:1.4;font-weight:700;text-align:left;padding:20px 0}
+.faq-header,.accordion-header{border-top:1px solid var(--line);cursor:pointer}
+.faq-header span:last-child,.acc-icon{color:var(--blue);font-size:23px}
+.faq-body,.accordion-body{display:none}
+.open>.faq-body,.open>.accordion-body{display:block;text-align:left;padding-bottom:24px}
+.open>.faq-header span:only-child{transform:rotate(45deg)}
+.guest-reviews-kicker{color:#ffce65;margin-bottom:14px}
+.guest-reviews-intro{margin-bottom:22px}
+.guest-review-stars{color:#ffce65}
+footer{padding:38px 5%;border-top:1px solid var(--line);text-align:center;overflow-wrap:anywhere}
+footer a{display:inline-block;margin:5px}
+dialog h2,dialog h3{font-size:23px;margin:0}
+dialog button{font-weight:700;min-width:40px;min-height:40px}
+dialog.application,dialog.dialog{width:min(96%,930px);height:88vh;height:88dvh;padding:0}
+.application[open],.dialog[open]{display:flex;flex-direction:column}
+.application-header,.dialog-header{padding:10px 18px}
+.application-frame,.dialog-body{flex:1;min-height:0;width:100%;border:0}
+.dialog-body iframe{width:100%;height:100%;border:none}
+@media(max-width:860px){
+.mast nav{display:none}.mast{gap:14px;min-height:74px}.brand img{width:64px;height:54px}
+.ticket-grid{grid-template-columns:1fr;max-width:530px;margin-inline:auto}
+.bg-dark .amenities-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hosts-grid,.newbie-grid,.yacht-grid{grid-template-columns:1fr}.newbie-card,.yacht-card,.hosts-grid>div{padding:0}
+.facts{grid-template-columns:1fr 1fr;row-gap:20px}.facts div:nth-child(3){padding:0;border:none}
+}
+@media(max-width:650px){
+.mast{gap:10px}.mast .back,.mast .btn{font-size:13px}.mast .btn{padding:11px 14px}.mast .btn span{display:none}
+.splash{align-items:end;min-height:540px;padding:90px 0 44px}.splash:after{background:linear-gradient(0deg,#061933ed,#0619338f 68%,#06193315)}
+h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
+.actions{gap:16px;font-size:14px}.actions .btn{padding:14px 17px;gap:8px;font-size:14px}
+.stamp,.facts dt{font-size:11px;letter-spacing:.085em}
+.room-grid,.tour-grid,.bg-dark .amenities-grid{grid-template-columns:1fr!important}
+.strip{gap:9px;grid-template-columns:1fr 1fr}.strip img:first-child{grid-column:1/-1}.strip img{border-radius:12px}
+.facts dd{font-size:16px}.facts{padding:22px 0}.facts div{padding-right:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    color:var(--white);
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    line-height:1.7;
-    background:var(--bgBase);
-    min-height:100dvh;
-    display:flex;
-    flex-direction:column;
-  }
-
-  /* ===== ONE SINGLE PAGE BACKGROUND ===== */
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    z-index:-2;
-    background:
-      radial-gradient(1200px 700px at 50% 10%, rgba(12,186,180,.25), transparent 60%),
-      radial-gradient(900px 420px at 20% 70%, rgba(248,192,20,.10), transparent 65%),
-      linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05)),
-      var(--bgBase);
-  }
-  body::after{
-    content:"";
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    pointer-events:none;
-    background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,0) 30%, rgba(0,0,0,.22));
-    opacity:.55;
-  }
-
-  main{flex:1}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  .text-container{max-width:820px;margin:0 auto;text-align:center}
-  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin-top:0;line-height:1.1}
-  h2{color:var(--sun);font-size:clamp(2rem,4vw,3rem)}
-  a{color:var(--teal);text-decoration:none}
-
-  /* ===== Header ===== */
-  .site-header{
-    position:fixed;top:0;left:0;right:0;z-index:99;
-    display:flex;justify-content:space-between;align-items:center;
-    padding:14px 20px;
-    background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);
-  }
-  .header-left{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-img{height:38px;width:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
-  .logo-word{font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);font-size:1.1rem}
-  .cta{
-    background:var(--sun);color:#000;
-    padding:10px 18px;border-radius:999px;
-    font-weight:800;border:0;cursor:pointer;
-    text-decoration:none;white-space:nowrap;
-  }
-  .cta:hover{background:#fff}
-
-  /* ===== Hero ===== */
-  .hero{position:relative;height:76vh;overflow:hidden}
-  .hero::after{
-    content:"";
-    position:absolute;inset:0;
-    background:radial-gradient(90% 70% at 50% 70%, rgba(11,42,61,.08), rgba(11,42,61,.86));
-    pointer-events:none;
-  }
-  .hero-slide{
-    position:absolute;inset:0;
-    background-size:cover;
-    background-repeat:no-repeat;
-    background-position:center center;
-    opacity:0;transition:opacity 1.6s ease;
-    filter:contrast(1.05) saturate(1.08) brightness(.62);
-    transform:scale(1.02);
-  }
-  .hero-slide.active{opacity:1}
-  .hero-slide.pos-top{background-position:center top}
-  .hero-slide.pos-center{background-position:center center}
-  .hero-slide.pos-bottom{background-position:center bottom}
-
-  .hero-content{
-    position:relative;
-    z-index:2;
-    height:100%;
-    display:grid;
-    place-items:center;
-    text-align:center;
-    padding-top:72px;
-  }
-  .hero-badge-wrap{
-    display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:16px;
-  }
-  .hero-urgent{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:11px 18px;border-radius:999px;
-    background:linear-gradient(180deg,var(--urgent),var(--urgent-dark));
-    color:#fff;font-weight:800;font-size:.92rem;line-height:1.2;
-    text-transform:uppercase;letter-spacing:.25px;
-    box-shadow:0 12px 28px rgba(0,0,0,.28);
-    border:1px solid rgba(255,255,255,.14);
-  }
-  .hero-date{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:10px 16px;border-radius:999px;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
-    color:#fff;font-weight:800;font-size:.98rem;line-height:1.2;
-    backdrop-filter:blur(10px);box-shadow:0 10px 24px rgba(0,0,0,.18);
-  }
-  .hero h1{
-    font-size:clamp(44px,8.5vw,90px);
-    text-transform:uppercase;
-    text-shadow:0 4px 20px rgba(0,0,0,.55);
-    margin:0 0 10px;
-    letter-spacing:.5px;
-  }
-  .hero p{font-size:1.15rem;color:var(--muted);margin:0 auto;max-width:900px}
-  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-  .hero-btn{
-    display:inline-block;padding:12px 20px;border-radius:999px;font-weight:800;border:0;cursor:pointer;
-    background:var(--sun);color:#000;text-decoration:none;
-  }
-  .hero-btn.secondary{background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.22)}
-  .hero-btn:hover{background:#fff;color:#000}
-
-  /* ===== Sections ===== */
-  .section{padding:84px 0}
-  .section.sep{border-top:1px solid rgba(255,255,255,.10)}
-  .section.tight{padding:72px 0}
-
-  /* ===== 3-image strip ===== */
-  .strip{max-width:980px;margin:38px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .strip img{
-    width:100%;height:220px;object-fit:cover;
-    border-radius:16px;border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 10px 24px rgba(0,0,0,.22);
-    filter:contrast(1.03) saturate(1.05);
-  }
-  @media (max-width:820px){.strip{grid-template-columns:1fr;max-width:560px}.strip img{height:240px}}
-
-  /* ===== Soft panel surface ===== */
-  .panel{
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.16);
-    border-radius:18px;padding:26px;
-    box-shadow:0 18px 44px rgba(0,0,0,.25);
-    backdrop-filter:blur(10px);
-  }
-  .panel p{color:var(--muted)}
-  .bullets{color:var(--muted);margin:0;padding-left:18px;text-align:left;display:inline-block}
-  .bullets li{margin:8px 0}
-
-  /* ===== Experience ===== */
-  .experience{max-width:900px;margin:0 auto}
-  .experience .meta{margin:0 auto 22px;color:var(--muted)}
-  .experience strong{color:#fff}
-
-  /* ===== Newbie block ===== */
-  .newbie-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;
-    max-width:1020px;margin:0 auto;
-  }
-  .newbie-img{
-    border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
-    background:rgba(0,0,0,.15);box-shadow:0 18px 44px rgba(0,0,0,.25);
-  }
-  .newbie-img img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
-  .newbie-card{text-align:left}
-  .newbie-card h3{margin:0 0 12px;font-size:1.7rem;color:#fff}
-  @media (max-width:920px){.newbie-grid{grid-template-columns:1fr;max-width:720px}.newbie-img img{height:360px;min-height:0}}
-
-  /* ===== Ticket card ===== */
-  .ticket-card{
-    max-width:520px;margin:0 auto;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:18px;padding:30px;
-    text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.25);
-    backdrop-filter:blur(10px);
-  }
-  .ticket-price{font-size:2.6rem;font-weight:800;color:var(--sun);line-height:1.1}
-  .ticket-meta{opacity:.9;font-size:.98rem;margin-top:8px;color:var(--muted)}
-  .ticket-member{
-    margin:20px 0 0;padding:18px;border-radius:14px;
-    background:rgba(12,186,180,.12);border:1px solid rgba(12,186,180,.32);
-  }
-  .ticket-member strong{color:#fff}
-  .ticket-member a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
-  .apply-btn{
-    display:inline-block;width:100%;margin-top:22px;padding:15px 22px;border:0;border-radius:999px;
-    background:var(--sun);color:#000;font-weight:800;font-size:1.05rem;cursor:pointer;
-  }
-  .apply-btn:hover{background:#fff}
-  .fine{font-size:.85rem;opacity:.8;margin-top:10px;color:var(--muted)}
-
-  /* ===== Winter date cards ===== */
-  .hero-dates{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-  .hero-dates .hero-date:hover{background:var(--sun);color:#000}
-  .ticket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1060px;margin:0 auto}
-  .date-card{width:100%;max-width:none;display:flex;flex-direction:column;align-items:center;padding:24px 18px;scroll-margin-top:90px}
-  .date-card h3{font-size:clamp(1.8rem,3vw,2.5rem);margin:4px 0 8px;color:#fff}
-  .date-kicker{color:var(--muted);font-size:.8rem;text-transform:uppercase;font-weight:800;letter-spacing:1px}
-  .date-theme{color:var(--sun);font-weight:800;margin:0 0 6px}
-  .date-card .ticket-meta{min-height:54px;margin-bottom:12px}
-  .date-card .ticket-price small{font-size:.85rem}
-  .date-card .fine{margin:4px 0 16px}
-  .date-card .apply-btn{margin-top:auto;text-decoration:none;font-size:.94rem;padding:12px 8px}
-  .date-card.extended{border-color:var(--sun);background:rgba(248,192,20,.07)}
-  @media(max-width:820px){.ticket-grid{grid-template-columns:1fr;max-width:520px}.date-card .ticket-meta{min-height:0}.date-card .apply-btn{margin-top:8px}}
-  /* ===== FAQ ===== */
-  .faq-wrap{max-width:860px;margin:0 auto;padding:0 14px}
-  .faq-item{border-bottom:1px solid rgba(255,255,255,.14)}
-  .faq-header{display:flex;justify-content:space-between;gap:12px;padding:22px 0;cursor:pointer;font-weight:700}
-  .faq-header span{opacity:.8}
-  .faq-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
-  .faq-item.open .faq-body{max-height:620px}
-  .faq-content{padding:0 0 20px;color:var(--muted)}
-  .faq-content p{margin:0 0 12px}
-
-  /* ===== Footer ===== */
-  footer{
-    border-top:1px solid rgba(255,255,255,.14);
-    padding:40px 20px;text-align:center;color:var(--muted);
-    background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.22));
-  }
-  .footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-  .link{color:#fff;text-decoration:underline;text-underline-offset:3px}
-
-  /* ===== Modals ===== */
-  dialog.policy{
-    border:none;border-radius:14px;padding:0;background:rgba(11,42,61,.96);color:#fff;
-    max-width:780px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.7);border:1px solid var(--line);
-  }
-  dialog.policy::backdrop{background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)}
-  .policy-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
-  .policy-body{padding:18px;color:var(--muted)}
-  .policy-body p{margin:0 0 10px}
-  .close-btn{background:transparent;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
-
-  dialog.application{
-    border:none;border-radius:16px;padding:0;background:#0b2a3d;color:#fff;
-    width:min(760px,94vw);max-width:760px;overflow:hidden;
-    box-shadow:0 24px 70px rgba(0,0,0,.75);border:1px solid var(--line);
-  }
-  dialog.application::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(5px)}
-  .application-header{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04);
-  }
-  .application-header strong{font-size:1.05rem}
-  dialog.application[open]{display:flex;flex-direction:column;height:min(85vh,850px);max-height:calc(100vh - 32px);height:min(85dvh,850px);max-height:calc(100dvh - 32px)}
-  .application-header{flex:0 0 auto}
-  .application-frame{width:100%;flex:1 1 0;min-height:0;border:0;display:block;background:#fff}
-
-  .float-badge{
-    display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(12,186,180,.18);font-weight:800;width:max-content;
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:14px;line-height:1;
-  }
-  button.float-badge{
-    appearance:none;-webkit-appearance:none;background:rgba(12,186,180,.18);color:#fff;
-    border:1px solid var(--line);cursor:pointer;
-  }
-  .brand-dot{width:10px;height:10px;border-radius:50%}
-
-  @media (max-width:640px){
-    .site-header{padding:12px 16px;gap:12px}
-    .logo-word{font-size:1rem}
-    .cta{padding:9px 14px;font-size:.92rem}
-    .hero{height:80vh}
-    .hero-content{padding-top:96px}
-    .hero-badge-wrap{gap:12px;margin-bottom:14px}
-    .hero-urgent{font-size:.78rem;padding:9px 14px;max-width:92vw;text-align:center}
-    .hero-date{padding:9px 14px;font-size:.9rem}
-    .hero p{font-size:1rem;max-width:340px;line-height:1.55}
-    .hero-actions{margin-top:18px}
-    .faq-wrap{padding:0 18px}
-    .faq-header{padding:18px 0}
-  }
-
-  @media (max-width:460px){.hero-content{padding-top:108px}.hero p{max-width:310px}}
-  @media (prefers-reduced-motion: reduce){.hero-slide{transition:none}.faq-body{transition:none}}
-
-  /* ===== Guest reviews ===== */
-  .guest-reviews{padding:clamp(52px,7vw,86px) 0;border-top:1px solid rgba(255,255,255,.1);text-align:center}
-  .guest-reviews-inner{max-width:820px;margin:0 auto;padding:0 20px}
-  .guest-reviews-kicker{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 12px}
-  .guest-reviews h2{font-family:"Playfair Display",Georgia,serif;color:var(--sun);font-size:clamp(2rem,4.5vw,3rem);margin:0 0 12px;line-height:1.15}
-  .guest-reviews-intro{color:#d9e2ea;margin:0 auto 24px;max-width:580px;line-height:1.6}
+.footer-top,.footer-bottom,.footer-links,.footer-bottom-slab{flex-wrap:wrap;justify-content:center;gap:12px}
+.footer-top,.footer-bottom-slab{justify-content:space-between}
+.footer-bottom{margin:auto;max-width:440px}
+.inf-logo img{width:50px}
+.policy-body{margin-top:15px}
+.policy-body h3{font-size:18px;margin:20px 0 5px}
+.guest-reviews{background:var(--blue);color:white;text-align:center}
+.guest-reviews-inner{width:min(90%,900px);margin:auto}
+.guest-reviews h2{color:#ffe1ac;font-size:clamp(34px,4.3vw,60px);margin-bottom:25px}
+.guest-review-slide{margin:0;align-self:center}
+.guest-review-slide blockquote{font:500 clamp(21px,2vw,31px)/1.42 Georgia,serif;max-width:815px;margin:0 auto 24px}
+.guest-review-name{font-weight:bold}
+.guest-review-stars{color:#ffcf6a;letter-spacing:.15em}
+.guest-review-mark{display:none}
   .guest-review-widget{display:inline-block;max-width:100%;background:#fff;color:#0b2a3d;border-radius:12px;padding:7px 14px;margin:0 auto 22px;overflow:hidden;pointer-events:none;user-select:none;vertical-align:middle}
   .guest-review-widget *{pointer-events:none!important}
   .guest-review-widget iframe{max-width:100%;border:0;vertical-align:middle}
   .guest-review-widget:not(:has(iframe)):not(:has(a)):not(:has(img)):not(:has(svg)){padding:0;margin:0;background:transparent}
-  .guest-review-shell{position:relative;background:linear-gradient(140deg,rgba(12,186,180,.10),rgba(255,255,255,.035) 50%,rgba(248,192,20,.055));border:1px solid rgba(255,255,255,.17);border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 18px 50px rgba(0,0,0,.2)}
-  .guest-review-mark{font-family:Georgia,serif;font-size:76px;color:var(--teal);line-height:.75;margin:0 0 6px;opacity:.7}
-  .guest-review-slide{margin:0;padding:0 0 15px;align-self:center}
-  .guest-review-slide blockquote{margin:0 auto 22px;max-width:660px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:clamp(1.05rem,2.1vw,1.23rem);line-height:1.75;font-weight:400}
-  .guest-review-name{font-weight:800;font-size:1rem;color:#fff;margin:0}
   .guest-review-stars{color:var(--sun);font-size:1.15rem;letter-spacing:.18em;line-height:1.4;margin-top:5px}
   .guest-review-track.is-ready{display:grid}
   .guest-review-track.is-ready .guest-review-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;pointer-events:none}
@@ -345,64 +196,83 @@
   .guest-review-dot{padding:0;min-width:24px;height:30px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
   .guest-review-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.36);transition:background .2s,transform .2s}
   .guest-review-dot[aria-current="true"]::after{background:var(--sun);transform:scale(1.3)}
-  .guest-review-controls button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-  .guest-review-arrow:hover,.guest-review-pause:hover{background:rgba(255,255,255,.16)}
-  @media(max-width:480px){.guest-review-shell{border-radius:18px;padding:28px 18px}.guest-review-controls{gap:6px}.guest-review-dot{min-width:21px}}
-  @media(prefers-reduced-motion:reduce){.guest-review-track.is-ready .guest-review-slide,.guest-review-dot::after{transition:none}}
-
+.guest-review-stars{color:#ffce65}
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
-  <a href="/" class="header-left">
-    <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
-    <span class="logo-word">Nude Beach Trips</span>
-  </a>
-  <a class="cta" href="#tickets">Apply Now</a>
+<a class="skip" href="#experience">Skip to details</a>
+<header class="mast wrap">
+  <a class="brand" href="index.html"><img src="assets/nude-beach-map-logo.gif" width="84" height="69" alt="Nude Beach Trips home"></a>
+  <a href="index.html#dates" class="back">← All trips</a>
+  <nav aria-label="On this page"><a href="#experience">What to expect</a><a href="#faq">FAQs</a></nav>
+  <a class="btn" href="#tickets">Pick a date <span aria-hidden="true">↗</span></a>
 </header>
-
 <main>
+<section class="splash">
+<div aria-hidden="true" class="hero-slide active" style="background-image:url(assets/Aether04.webp)"></div>
+<div aria-hidden="true" class="hero-slide" style="background-image:url(assets/Aether01.jpg)"></div>
+<div aria-hidden="true" class="hero-slide" style="background-image:url(assets/Aether02.jpg)"></div>
+<div aria-hidden="true" class="hero-slide" style="background-image:url(assets/Aether03.webp)"></div>
 
-<!-- HERO -->
-<section class="hero" aria-label="Newbie Nudies at AetherHaus hero">
-  <div class="hero-slide pos-center active" style="background-image:url('assets/Aether01.jpg')"></div>
-  <div class="hero-slide pos-center" style="background-image:url('assets/Aether02.jpg')"></div>
-  <div class="hero-slide pos-center" style="background-image:url('assets/Aether03.webp')"></div>
-  <div class="hero-slide pos-center" style="background-image:url('assets/Aether04.webp')"></div>
-
-  <div class="hero-content wrap">
-    <div>
-      <div class="hero-badge-wrap">
-        <div class="hero-urgent">WE’RE BACK! THREE NEW DATES</div>
-        <div class="hero-dates" aria-label="2027 event dates"><a class="hero-date" href="#jan9">JAN 9</a><a class="hero-date" href="#feb20">FEB 20</a><a class="hero-date" href="#mar20">MAR 20</a></div>
-      </div>
-      <h1>Newbie Nudies</h1>
-      <p>A little less clothing, a little more warmth. Our private clothing-optional sauna experience returns to AetherHaus, Vancouver, this winter.</p>
-      <div class="hero-actions">
-        <a class="hero-btn" href="#tickets">Choose Your Date</a>
-        <a class="hero-btn secondary" href="#experience">What to Expect</a>
-      </div>
-    </div>
+<div class="wrap">
+<div class="stamp"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="8" fill="currentColor"/><path d="M20 2v5m0 26v5M2 20h5m26 0h5M7 7l4 4m18 18 4 4M7 33l4-4m18-18 4-4"/></svg>Vancouver, BC · Winter 2027</div>
+<h1>Newbie Nudies<span>.</span></h1>
+<p>We’ve booked all of AetherHaus for a clothing-optional sauna and cold plunge. Bring your swimsuit if you like. We’ll be there to welcome you.</p>
+<div class="actions"><a class="btn" href="#tickets">Pick a date <span aria-hidden="true">↓</span></a><a href="#experience">What to expect</a></div>
+</div></section>
+<div class="ribbon"><dl class="facts wrap"><div><dt>Venue</dt><dd>AetherHaus</dd></div><div><dt>Dates</dt><dd>Jan–Mar 2027</dd></div><div><dt>Group size</dt><dd>30 per session</dd></div><div><dt>Per person</dt><dd>From $59 CAD</dd></div></dl></div>
+<!-- UPCOMING DATES / TICKETS -->
+<section class="section sep wrap" id="tickets">
+  <div class="text-container">
+    <h2>Pick your Saturday.</h2>
+    <p style="color:var(--muted);max-width:720px;margin:0 auto 28px">
+      January and February run for 90 minutes. In March we’re staying a little longer, with two full hours to warm up and cool off.
+    </p>
+  </div>
+  <div class="ticket-grid">
+    <article class="ticket-card date-card" id="jan9">
+      <div class="date-kicker">Saturday · 2027</div>
+      <h3>January 9</h3>
+      <p class="date-theme">New Year, Newbie Nudies</p>
+      <div class="ticket-meta">4:10–5:40pm · 90 minutes</div>
+      <div class="ticket-price">$59 <small>CAD</small></div>
+      <p class="fine">Per person</p>
+      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for January 9</a>
+    </article>
+    <article class="ticket-card date-card" id="feb20">
+      <div class="date-kicker">Saturday · 2027</div>
+      <h3>February 20</h3>
+      <p class="date-theme">Winter Warm-Up</p>
+      <div class="ticket-meta">6:05–7:35pm · 90 minutes</div>
+      <div class="ticket-price">$59 <small>CAD</small></div>
+      <p class="fine">Per person</p>
+      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for February 20</a>
+    </article>
+    <article class="ticket-card date-card extended" id="mar20">
+      <div class="date-kicker">Saturday · 2027</div>
+      <h3>March 20</h3>
+      <p class="date-theme">Farewell to Winter</p>
+      <div class="ticket-meta">8:00–10:00pm · <strong>Extended 2-hour session</strong></div>
+      <div class="ticket-price">$75 <small>CAD</small></div>
+      <p class="fine">Per person</p>
+      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for March 20</a>
+    </article>
+  </div>
+  <div class="text-container">
+    <div class="ticket-member"><strong>Beach Bums members save 10% on tickets.</strong> <a href="https://members.nudebeachmap.com" target="_blank" rel="noopener">Explore Beach Bums</a></div>
+    <p class="fine">Places are subject to approval and availability. All times are Vancouver local time.</p>
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="section wrap">
+
+
+<section id="experience" class="section sep wrap">
   <div class="text-container">
-    <h2>Cold Outside. Less On Inside.</h2>
-    <p style="color:var(--sun);font-weight:800;font-size:1.15rem;max-width:780px;margin:0 auto 18px">Three new dates for winter 2027 — from $59 CAD per person.</p>
-
-    <p style="color:var(--muted);max-width:780px;margin:0 auto 16px">
-      After such a wonderful response to our first Newbie Nudies event in November, we’re doing it all again! While Vancouver is cold and wet outside, come and enjoy a little clothing-optional freedom indoors.
-    </p>
-
-    <p style="color:var(--muted);max-width:780px;margin:0 auto 22px">
-      <strong style="color:#fff">Newbie Nudies</strong> is a private clothing-optional sauna experience at AetherHaus on Davie St, created for anyone who’s curious, new to naturism, or just wants a relaxed place to try something different. Nude Beach Map has booked the entire space for our group. Join us for 90 minutes in January or February, or a special extended two-hour Farewell to Winter session in March.
-    </p>
-
-    <div style="margin-top:18px">
+    <h2>First time? You’re in good company.</h2>
+  <p>We’re Megan and Matt. After our first session in November, we booked three more Saturdays at AetherHaus on Davie Street. Come on your own or bring a friend. We’ll introduce you when you arrive.</p>
+  <div style="margin-top:18px">
       <button class="float-badge" id="respectBadge" type="button">
         <span class="brand-dot" style="background:#e49d25"></span> Respect policy
       </button>
@@ -417,9 +287,9 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section class="section sep wrap" id="experience">
+<section class="section sep wrap" >
   <div class="text-container">
-    <h2>The Experience</h2>
+    <h2>Inside the sauna</h2>
 
     <div class="experience panel">
       <p class="meta">
@@ -427,7 +297,7 @@
       </p>
 
       <p>
-        Inspired by the German tradition of <strong style="color:#fff">Aufguss</strong>, the session combines sauna heat, scented steam, music and guided elements — with plenty of space to relax, cool down and enjoy the experience at your own pace.
+        Inspired by the German tradition of <strong style="color:var(--ink)">Aufguss</strong>, the session combines sauna heat, scented steam, music and guided elements — with plenty of space to relax, cool down and enjoy the experience at your own pace.
       </p>
 
       <p style="margin-bottom:0">
@@ -440,7 +310,7 @@
 <!-- WHAT THE NIGHT LOOKS LIKE -->
 <section class="section sep wrap">
   <div class="text-container">
-    <h2>What to Expect on the Day</h2>
+    <h2>How it works</h2>
 
     <div class="panel" style="max-width:860px;margin:0 auto;text-align:left">
       <ul class="bullets" style="max-width:780px">
@@ -498,9 +368,9 @@
 <!-- Guest review carousel -->
 <section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-title" data-guest-reviews>
   <div class="guest-reviews-inner">
-    <p class="guest-reviews-kicker">Real people. Real experiences.</p>
-    <h2 id="guest-reviews-title">What Our Newbie Nudies Say</h2>
-    <p class="guest-reviews-intro">A little feedback from our first clothing-optional sauna experience at AetherHaus.</p>
+    <p class="guest-reviews-kicker">Our first night at AetherHaus</p>
+    <h2 id="guest-reviews-title">From our guests</h2>
+    <p class="guest-reviews-intro"></p>
     <div class="guest-review-widget" inert aria-hidden="true">
       <div><script src="https://cdn.wetravel.com/widgets/embed_reviews.js" id="wetravel_review_widget" data-env="https://www.wetravel.com" data-version="v0.3" data-userslug="nude-beach-map" data-uid="2170386" data-showstars="true" data-showcount="false" data-name="WeTravel Review Widget"></script></div>
     </div>
@@ -527,49 +397,6 @@
         <button class="guest-review-pause" type="button" aria-label="Pause rotating reviews">Pause</button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- UPCOMING DATES / TICKETS -->
-<section class="section sep wrap" id="tickets">
-  <div class="text-container">
-    <h2>Three Dates. A Warmer Winter.</h2>
-    <p style="color:var(--muted);max-width:720px;margin:0 auto 28px">
-      Make 2027 the year you try something a little different. After our sold-out November event, Newbie Nudies is back for three winter dates, including an extra-long March session to send winter off in style. Just 30 guest spots per session.
-    </p>
-  </div>
-  <div class="ticket-grid">
-    <article class="ticket-card date-card" id="jan9">
-      <div class="date-kicker">Saturday · 2027</div>
-      <h3>January 9</h3>
-      <p class="date-theme">New Year, Newbie Nudies</p>
-      <div class="ticket-meta">4:10–5:40pm · 90 minutes</div>
-      <div class="ticket-price">$59 <small>CAD</small></div>
-      <p class="fine">Per person</p>
-      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for January 9</a>
-    </article>
-    <article class="ticket-card date-card" id="feb20">
-      <div class="date-kicker">Saturday · 2027</div>
-      <h3>February 20</h3>
-      <p class="date-theme">Winter Warm-Up</p>
-      <div class="ticket-meta">6:05–7:35pm · 90 minutes</div>
-      <div class="ticket-price">$59 <small>CAD</small></div>
-      <p class="fine">Per person</p>
-      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for February 20</a>
-    </article>
-    <article class="ticket-card date-card extended" id="mar20">
-      <div class="date-kicker">Saturday · 2027</div>
-      <h3>March 20</h3>
-      <p class="date-theme">Farewell to Winter</p>
-      <div class="ticket-meta">8:00–10:00pm · <strong>Extended 2-hour session</strong></div>
-      <div class="ticket-price">$75 <small>CAD</small></div>
-      <p class="fine">Per person</p>
-      <a class="apply-btn" href="https://form.jotform.com/263374433671258" data-apply>Apply for March 20</a>
-    </article>
-  </div>
-  <div class="text-container">
-    <div class="ticket-member"><strong>Beach Bums members save 10% on tickets.</strong> <a href="https://members.nudebeachmap.com" target="_blank" rel="noopener">Explore Beach Bums</a></div>
-    <p class="fine">Places are subject to approval and availability. All times are Vancouver local time.</p>
   </div>
 </section>
 
@@ -836,5 +663,18 @@
 })();
 </script>
 
+<script>
+document.querySelectorAll('.faq-header,.accordion-header,.room-media').forEach(el=>{
+  el.tabIndex=0;
+  el.setAttribute('role','button');
+  el.addEventListener('keydown',event=>{
+    if(event.key===' '||event.key==='Enter'){event.preventDefault();el.click();}
+  });
+  if(el.matches('.room-media'))return;
+  const sync=()=>el.setAttribute('aria-expanded',String(el.parentElement.classList.contains('open')));
+  el.addEventListener('click',sync);
+  sync();
+});
+</script>
 </body>
 </html>
