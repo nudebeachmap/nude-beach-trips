@@ -197,6 +197,60 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
   .guest-review-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.36);transition:background .2s,transform .2s}
   .guest-review-dot[aria-current="true"]::after{background:var(--sun);transform:scale(1.3)}
 .guest-review-stars{color:#ffce65}
+/* Travel photography */
+.lookbook{width:min(90%,1360px);margin:0 auto;padding:clamp(34px,4.5vw,76px) 0}
+.lookbook header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+.lookbook h2{margin:0;font-size:clamp(36px,3.7vw,64px)}
+.lookbook header p,.chapter small{font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#a03814;margin-bottom:10px}
+.lookbook header a{font-weight:700;white-space:nowrap;color:var(--blue)}
+.mosaic{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:2.48;gap:12px}
+.shot{position:relative;display:block;isolation:isolate;min-height:0;min-width:0;overflow:hidden;border-radius:16px;background:#102348;color:#fff;text-align:left;cursor:zoom-in;width:100%;height:100%;border:0;padding:0}
+.shot img,.shot:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .55s ease}
+.shot:after{content:"";background:linear-gradient(transparent 47%,#071324b8);z-index:-1}
+.shot span{position:absolute;bottom:16px;left:18px;right:15px;line-height:1.14;letter-spacing:-.02em;font-size:clamp(15px,1.35vw,22px);font-weight:700}
+.shot b{position:absolute;top:14px;right:14px;border-radius:50%;background:#10234888;font:20px/34px Arial;width:34px;text-align:center}
+.mosaic .shot:first-child,.mosaic .shot:nth-child(2){grid-row:span 2}
+.mosaic .shot:first-child span{font-size:clamp(24px,2.5vw,42px);letter-spacing:-.045em;left:6%;bottom:6%}
+.mosaic .shot:nth-child(4) span{background:var(--paper);color:var(--ink);font-size:14px;right:auto;border-radius:40px;padding:12px 16px}
+.shot:hover img{transform:scale(1.04)}
+html:has(#album[open]){overflow:hidden}
+#album{width:100%;max-width:none;max-height:none;height:100%;margin:0;padding:0;border-radius:0;background:#061328f7;color:white;overscroll-behavior:contain}
+#album[open]{display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:64px 12px 20px}
+#album img{height:100%;width:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+#album button{border:1px solid #ffffff8c;color:white;border-radius:50%;width:44px;height:44px;line-height:1;font-size:24px}
+.alb-close{position:absolute;right:16px;top:10px}
+.alb-foot{width:min(90vw,720px);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:12px}
+.alb-foot small{color:#ffce65;font-weight:bold}
+.cover{aspect-ratio:1.12}
+#about .duo{gap:5%}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.chapter .shot{min-height:clamp(330px,36vw,490px)}
+.chapter h2{text-align:left}
+.chapter .text-container{text-align:left}
+.chapter small{display:block}
+.chapter .panel{padding:0}
+.chapter .bullets{padding-left:18px}
+.chapter .bullets li{padding-left:6px}
+.chapter .bullets li::marker{font-weight:800}
+.day-photo{aspect-ratio:1.65;border-radius:12px;margin:0 0 18px;height:auto}
+.day-photo:after{display:none}
+#experience .hosts-grid{align-items:center}
+#experience .host-img{height:auto}
+.deck{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:34px;aspect-ratio:2.3}
+@media(max-width:900px){
+.mosaic{aspect-ratio:1.8;grid-template-columns:1.4fr 1fr 1fr}
+.chapter{grid-template-columns:1fr;gap:22px}.chapter .shot{order:-1;min-height:0;aspect-ratio:1.6}
+.mosaic .shot:nth-child(4) span{padding:10px 12px}
+}
+@media(max-width:650px){
+.lookbook header{display:block;margin-bottom:18px}.lookbook header a{display:inline-block;margin-top:14px}
+.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:1.4fr 1fr 1fr;aspect-ratio:.72;gap:8px}
+.mosaic .shot:first-child{grid-column:span 2;grid-row:span 1}
+.shot{border-radius:12px}.shot span,.mosaic .shot:nth-child(4) span{bottom:10px;left:10px;right:10px;font-size:14px}
+.shot b{top:8px;right:8px;font-size:17px;width:28px;line-height:28px}
+.mosaic .shot:nth-child(4) span{font-size:12px;text-align:center}
+.cover{aspect-ratio:1.32}.deck{aspect-ratio:1.24;gap:8px}
+}
 </style>
 </head>
 
@@ -223,7 +277,12 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
 <div class="actions"><a class="btn" href="#tickets">Pick a date <span aria-hidden="true">↓</span></a><a href="#experience">What to expect</a></div>
 </div></section>
 <div class="ribbon"><dl class="facts wrap"><div><dt>Venue</dt><dd>AetherHaus</dd></div><div><dt>Dates</dt><dd>Jan–Mar 2027</dd></div><div><dt>Group size</dt><dd>30 per session</dd></div><div><dt>Per person</dt><dd>From $59 CAD</dd></div></dl></div>
-<!-- UPCOMING DATES / TICKETS -->
+<section id="experience" class="section wrap chapter">
+    <button type="button" class="shot " data-photo="assets/Aether02.jpg" data-caption="Inside the sauna at AetherHaus" aria-label="Enlarge photo — Inside the sauna at AetherHaus"><img src="assets/Aether02.jpg" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>AetherHaus · Vancouver</span></button>
+    <div><small>On Davie Street</small><h2>First time? You’re in good company.</h2>
+    <p>We’re Megan and Matt. After our first session in November, we booked three more Saturdays at AetherHaus. Come on your own or bring a friend. We’ll introduce you when you arrive.</p>
+    <button style="margin-top:18px" class="float-badge" id="respectBadge" type="button">Our respect policy →</button></div></section>
+    <!-- UPCOMING DATES / TICKETS -->
 <section class="section sep wrap" id="tickets">
   <div class="text-container">
     <h2>Pick your Saturday.</h2>
@@ -268,104 +327,16 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
 
 
 
-<section id="experience" class="section sep wrap">
-  <div class="text-container">
-    <h2>First time? You’re in good company.</h2>
-  <p>We’re Megan and Matt. After our first session in November, we booked three more Saturdays at AetherHaus on Davie Street. Come on your own or bring a friend. We’ll introduce you when you arrive.</p>
-  <div style="margin-top:18px">
-      <button class="float-badge" id="respectBadge" type="button">
-        <span class="brand-dot" style="background:#e49d25"></span> Respect policy
-      </button>
-    </div>
-
-    <div class="strip" aria-label="AetherHaus photo strip">
-      <img src="assets/Aether02.jpg" alt="AetherHaus sauna experience" loading="lazy" decoding="async">
-      <img src="assets/Aether03.webp" alt="AetherHaus wellness space" loading="lazy" decoding="async">
-      <img src="assets/Aether04.webp" alt="AetherHaus Vancouver" loading="lazy" decoding="async">
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section sep wrap" >
-  <div class="text-container">
-    <h2>Inside the sauna</h2>
-
-    <div class="experience panel">
-      <p class="meta">
-        The experience is hosted by <strong>Megan &amp; Matt from Nude Beach Map</strong>, with the Aufguss experience led by the team at <strong>AetherHaus</strong>.
-      </p>
-
-      <p>
-        Inspired by the German tradition of <strong style="color:var(--ink)">Aufguss</strong>, the session combines sauna heat, scented steam, music and guided elements — with plenty of space to relax, cool down and enjoy the experience at your own pace.
-      </p>
-
-      <p style="margin-bottom:0">
-        The entire space is ours, with just 30 guest spots per session. Leave your phone in the locker, forget about the outside world and enjoy the simple freedom of being yourself. Bathing suits are optional throughout.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT THE NIGHT LOOKS LIKE -->
-<section class="section sep wrap">
-  <div class="text-container">
-    <h2>How it works</h2>
-
-    <div class="panel" style="max-width:860px;margin:0 auto;text-align:left">
-      <ul class="bullets" style="max-width:780px">
-        <li>Meet us at AetherHaus on Davie St at the start time for your chosen session</li>
-        <li>Settle in, get comfortable and meet the group</li>
-        <li>Enjoy the space at your own pace — bathing suits are optional</li>
-        <li>AetherHaus leads us through its Aufguss experience with music, scented steam and heat</li>
-        <li>Time to sauna, cool down, relax and just enjoy being there</li>
-        <li>Enjoy 90 minutes together in January and February, or two full hours in March</li>
-        <li>If anyone’s keen, we may head next door afterwards for a quick cold beer</li>
-      </ul>
-
-      <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:18px 0">
-
-      <p style="margin:0;color:var(--muted)">
-        There’s no pressure to arrive feeling confident or experienced. The whole point is to make trying a clothing-optional social space feel easy, normal and welcoming.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- NEWBIES -->
-<section class="section sep wrap">
-  <div class="text-container">
-    <h2>Never Done This Before?</h2>
-    <p style="color:var(--muted);max-width:760px;margin:0 auto 28px">
-      Perfect. That’s exactly who Newbie Nudies is for.
-    </p>
-  </div>
-
-  <div class="newbie-grid">
-    <div class="newbie-img">
-      <img src="assets/Aether01.jpg" alt="AetherHaus sauna space" loading="lazy" decoding="async">
-    </div>
-
-    <div class="panel newbie-card">
-      <h3>Come curious. Go at your own pace.</h3>
-      <p>
-        Ever wondered what it actually feels like to go clothes-free with other people? Maybe you’ve visited a nude beach, or maybe taking that first step is still on your bucket list. Either way, you’re in good company.
-      </p>
-      <p>
-        We created Newbie Nudies to make trying something different indoors feel easy, with a small group of people who are new, curious or still finding their feet. Returning guests are very welcome too!
-      </p>
-      <p>
-        You don’t need to know anyone or arrive feeling completely confident. Megan &amp; Matt will be there to host, answer questions and experience the session alongside everyone else.
-      </p>
-      <button class="float-badge btnlike" id="newbieRespectBadge" type="button">
-        <span class="brand-dot" style="background:#e49d25"></span> Read our respect policy
-      </button>
-    </div>
-  </div>
-</section>
-
-
-<!-- Guest review carousel -->
+<section class="section wrap sep chapter">
+   <div><small>Inside the sauna</small><h2>What’s Aufguss?</h2>
+   <div class="panel"><p>The AetherHaus team pours scented water over the hot stones and uses towels to move the steam around the room, in time with the music. You’ll feel the heat as the air reaches your bench.</p>
+   <p>We’ve got the entire space for 30 guests. Leave your phone in your locker and take breaks whenever you like. Swimsuits are optional throughout.</p></div></div>
+   <button type="button" class="shot " data-photo="assets/Aether03.webp" data-caption="The salt wall and timber benches in the sauna" aria-label="Enlarge photo — The salt wall and timber benches in the sauna"><img src="assets/Aether03.webp" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>Inside the sauna</span></button></section><section class="section wrap sep chapter"><button type="button" class="shot " data-photo="assets/Aether01.jpg" data-caption="Cold plunge pools at AetherHaus" aria-label="Enlarge photo — Cold plunge pools at AetherHaus"><img src="assets/Aether01.jpg" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>The cold plunge</span></button>
+   <div><small>How it works</small><h2>From heat to cold.</h2>
+   <ol class="bullets"><li>Meet us at AetherHaus on Davie Street at your session’s start time. We’ll show you around and introduce you to the group.</li>
+   <li>Join the guided sauna session. Cool down between rounds with a dip in the plunge pool or take a seat and have a chat.</li>
+   <li>We’ve got 90 minutes in January and February, and two hours in March. If anyone’s keen, we may head next door for a beer afterwards.</li></ol>
+   <button class="float-badge" id="newbieRespectBadge" type="button">Read our respect policy →</button></div></section><!-- Guest review carousel -->
 <section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-title" data-guest-reviews>
   <div class="guest-reviews-inner">
     <p class="guest-reviews-kicker">Our first night at AetherHaus</p>
@@ -675,6 +646,47 @@ document.querySelectorAll('.faq-header,.accordion-header,.room-media').forEach(e
   el.addEventListener('click',sync);
   sync();
 });
+</script>
+<dialog id="album" aria-label="Trip photos">
+  <button class="alb-close" type="button" aria-label="Close photos">×</button>
+  <img alt="">
+  <div class="alb-foot"><button type="button" aria-label="Previous photo">←</button><div aria-live="polite"><small></small><p></p></div><button type="button" aria-label="Next photo">→</button></div>
+</dialog>
+<script>
+(()=>{
+  const album=document.getElementById('album');
+  const photo=album.querySelector('img');
+  const [close,prev,next]=album.querySelectorAll('button');
+  const pictures=Array.from(document.querySelectorAll('[data-photo]'));
+  let index=0, start;
+  function show(i){
+    index=(i+pictures.length)%pictures.length;
+    const source=pictures[index];
+    photo.src=source.dataset.photo;
+    photo.alt=source.dataset.caption;
+    album.querySelector('small').textContent=(index+1)+' / '+pictures.length;
+    album.querySelector('p').textContent=photo.alt;
+  }
+  pictures.forEach((item,i)=>item.addEventListener('click',()=>{
+    show(i);
+    album.showModal();
+  }));
+  close.onclick=()=>album.close();
+  prev.onclick=()=>show(index-1);
+  next.onclick=()=>show(index+1);
+  album.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')prev.click();
+    if(e.key==='ArrowRight')next.click();
+  });
+  album.addEventListener('click',e=>{if(e.target===album)album.close()});
+  photo.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  photo.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(index+(dx<0?1:-1));
+    start=null;
+  });
+})();
 </script>
 </body>
 </html>
