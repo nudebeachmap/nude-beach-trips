@@ -4,327 +4,145 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Nude Beach Trips</title>
-<meta name="description" content="Respectful, small-group clothing-optional trips and events. Respectful, fun, and chill." />
+<meta name="description" content="Join Megan and Matt from Nude Beach Map for clothing-optional sauna nights, group trips to Zipolite and Vancouver harbour cruises." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="icon" type="image/gif" href="assets/nude-beach-map-logo.gif">
 
 <!-- HubSpot forms -->
-<script src="https://js.hsforms.net/forms/v2.js"></script>
+<script defer src="https://js.hsforms.net/forms/v2.js"></script>
 
 <style>
-  /* ===== Brand palette ===== */
-  :root{
-    --ink:#26150e; --teal:#0cbab4; --sun:#f8c014; --amber:#e49d25; --charcoal:#343537; --lemon:#fff200; --white:#ffffff;
-    --bg1:#0b2a3d; --accent: var(--sun); --line: rgba(255,255,255,.22);
-  }
-
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0; color:var(--white);
-    background: radial-gradient(1200px 700px at 50% 10%, rgba(12,186,180,.25), transparent 60%) , #0b2a3d;
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  }
-  h1,h2{font-family:"Playfair Display", Georgia, serif;margin:0 0 .5rem;line-height:1.1}
-  a{color:var(--white)}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-
-  /* ===== Header ===== */
-  .site-header{
-    position:fixed;top:0;left:0;right:0;z-index:10;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 20px;
-    background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0));
-  }
-  .header-left{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-img{height:38px;width:auto;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
-  .logo-word{font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);font-size:1.1rem}
-  .cta{background:var(--accent);color:#000;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
-
-  /* ===== Hero (video) ===== */
-  .hero{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden}
-  .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.08)}
-  .hero .overlay{position:absolute;inset:0;background: radial-gradient(90% 70% at 50% 70%, rgba(11,42,61,.05), rgba(11,42,61,.85))}
-  .hero .teal-wash{position:absolute;inset:0;background:linear-gradient(180deg, rgba(12,186,180,.15), rgba(12,186,180,.02));mix-blend:soft-light}
-  .hero-content{position:relative;text-align:center;padding:0 20px}
-  .hero h1{font-size:clamp(36px,7.5vw,86px);text-transform:uppercase;letter-spacing:.5px}
-
-  /* Byline */
-  .byline{
-    display:flex;gap:14px;align-items:center;justify-content:center;
-    margin:14px 0 22px;color:#e8f7f6;
-    font-size:clamp(18px,2.6vw,28px);
-    font-weight:700;
-  }
-  .byline a{display:inline-flex;align-items:center}
-  .byline img{height:68px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-
-  .hero p{max-width:740px;margin:14px auto 26px;color:#d9e2ea}
-  .stack-rotate{display:grid;gap:6px;font-size:clamp(18px,2.6vw,28px);font-weight:800;letter-spacing:.12em}
-  .stack-rotate span{opacity:0;transform:translateY(10px);animation:fadeUp 8s infinite}
-  .stack-rotate span:nth-child(1){animation-delay:0s}
-  .stack-rotate span:nth-child(2){animation-delay:2.7s}
-  .stack-rotate span:nth-child(3){animation-delay:5.4s}
-  @keyframes fadeUp{0%{opacity:0;transform:translateY(12px)}10%,30%{opacity:1;transform:none}40%,100%{opacity:0}}
-  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-weight:800;text-decoration:none}
-  .btn.primary{background:var(--accent);border-color:transparent;color:#000}
-  .btn.ghost{background:transparent}
-
-  @media (prefers-reduced-motion: reduce){
-    .hero video{display:none}
-    .poster{display:block}
-    .stack-rotate span{animation:none;opacity:1}
-  }
-
-  /* ===== Dates ===== */
-  .section{padding:80px 0}
-  .dates .wrap{max-width:820px}
-  .dates h2{text-align:center;font-size:clamp(28px,4.5vw,46px);margin-bottom:18px}
-  .dates p.lead{text-align:center;color:#d9e2ea;margin:0 0 24px}
-  .board{border:1px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02))}
-  .row{display:grid;grid-template-columns:2fr auto 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.22)}
-  .row:last-child{border-bottom:0}
-
-  /* City + flags */
-  .city{font-weight:800;display:flex;align-items:center;gap:10px;min-width:0}
-  .city .city-text{min-width:0;overflow:hidden}
-  .flagimg{
-    width:20px;height:14px;border-radius:3px;
-    box-shadow:0 1px 6px rgba(0,0,0,.35);
-    vertical-align:middle;margin-left:8px;
-  }
-  .city .city-text .line{display:inline}
-
-  .date{color:#d9e2ea}
-  .trip-status{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:4px 9px;border-radius:999px;
-    font-size:.68rem;font-weight:800;letter-spacing:.07em;
-    text-transform:uppercase;white-space:nowrap;
-  }
-  .trip-status.sold-out{
-    background:rgba(248,192,20,.14);
-    color:var(--sun);
-    border:1px solid rgba(248,192,20,.38);
-  }
-  .more{border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
-  .details{display:none;padding:16px;border-top:1px dashed rgba(255,255,255,.25);background:rgba(0,0,0,.18)}
-  .row.open + .details{display:block}
-  .soon{display:grid;place-items:center;padding:36px 16px;font-weight:900;letter-spacing:.35em;color:#000;background:linear-gradient(180deg,var(--sun),var(--amber));text-transform:uppercase}
-
-  /* Mobile: show city as two lines + give it room */
-  @media (max-width: 640px){
-    .row{grid-template-columns:1.4fr auto 1fr auto;gap:8px}
-    .city .city-text{white-space:normal;line-height:1.05}
-    .city .city-text .line{display:block}
-    .flagimg{margin-left:6px}
-  }
-
-  /* ===== Feature overlay strip ===== */
-  .feature{position:relative;margin:80px 0 0}
-  .feature-media{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0b2a3d}
-  .feature-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);filter:contrast(1.05) saturate(1.08)}
-  .feature-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.35) 100%);pointer-events:none}
-
-  /* === NEW: rotating images (NBT01..NBT04) === */
-  .media-rotator{position:relative;width:100%;height:100%}
-  .media-rotator img{
-    position:absolute;
-    inset:0;
-    opacity:0;
-    transition:opacity 900ms ease;
-    will-change: opacity;
-  }
-  .media-rotator img.is-active{opacity:1}
-  @media (prefers-reduced-motion: reduce){
-    .media-rotator img{transition:none}
-  }
-
-  .float-card{position:relative;max-width:900px;margin:-70px auto 0;background:rgba(11,42,61,.75);border:1px solid var(--line);backdrop-filter: blur(10px);border-radius:16px;padding:24px;display:grid;gap:16px}
-  .float-card h3{font-size:clamp(22px,3.2vw,30px);margin:0;font-family:"Playfair Display", Georgia, serif}
-  .float-card p{margin:0;color:#d9e2ea}
-  .float-row{display:grid;gap:18px;grid-template-columns:2fr 1fr}
-
-  /* Badges: unified typography */
-  .float-badge{
-    display:inline-flex;gap:8px;align-items:center;
-    padding:8px 12px;border-radius:999px;
-    border:1px solid var(--line);
-    background:rgba(12,186,180,.18);
-    font-weight:800;width:max-content;
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    font-size:14px;
-    line-height:1;
-  }
-  button.float-badge{
-    appearance:none;-webkit-appearance:none;
-    background:rgba(12,186,180,.18);
-    color:#fff;
-    border:1px solid var(--line);
-    cursor:pointer;
-  }
-  .float-badge.btnlike{cursor:pointer;color:#fff;text-decoration:none}
-  .float-badge.btnlike:hover{transform:translateY(-1px)}
-  .brand-dot{width:10px;height:10px;border-radius:50%}
-  @media (max-width: 820px){.float-row{grid-template-columns:1fr}.float-card{margin:-50px 16px 0}}
-
-  /* ===== Reveal on scroll ===== */
-  .reveal{opacity:0; transform:translateY(24px)}
-  .reveal.show{opacity:1; transform:none; transition:opacity .8s ease, transform .8s ease}
-  @media (prefers-reduced-motion: reduce){
-    .reveal,.reveal.show{opacity:1; transform:none}
-  }
-
-  /* ===== Footer (two-tone background aligned with content) ===== */
-  footer{
-    padding:42px 0 54px;
-    text-align:center;
-    color:#d9e2ea;
-    border-top:1px solid var(--line);
-    background:
-      radial-gradient(900px 260px at 50% 0%, rgba(12,186,180,.10), transparent 70%),
-      linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.28));
-  }
-  .footer-inner{max-width:980px;margin:0 auto;padding:0 20px}
-
-  .footer-slab{
-    border-radius:18px;
-    overflow:hidden;
-    border:1px solid rgba(255,255,255,.14);
-    background: rgba(0,0,0,.10);
-  }
-  .footer-top-slab{
-    padding:22px 18px 18px;
-    background:
-      radial-gradient(800px 220px at 50% 0%, rgba(12,186,180,.16), transparent 68%),
-      linear-gradient(180deg, rgba(3,34,40,.55), rgba(3,34,40,.72));
-  }
-  .footer-bottom-slab{
-    padding:18px 18px 22px;
-    background: linear-gradient(180deg, rgba(12,186,180,.14), rgba(3,34,40,.88));
-  }
-
-  .footer-top{display:grid;gap:10px;justify-items:center}
-  .link{color:#fff;text-decoration:underline;text-underline-offset:3px}
-  .footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-
-  .fineprint{
-    opacity:.82;
-    font-size:.95rem;
-    max-width:900px;
-    margin:0 auto;
-    line-height:1.55;
-  }
-
-  .footer-bottom{
-    margin-top:16px;
-    padding-top:16px;
-    border-top:1px solid rgba(255,255,255,.14);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-    flex-wrap:wrap;
-  }
-  .inf-text{
-    font-size:.95rem;
-    opacity:.92;
-    text-align:left;
-    max-width:560px;
-    line-height:1.3;
-  }
-  .inf-logo{display:inline-flex;align-items:center;text-decoration:none}
-  .inf-logo img{
-    height:72px; width:auto;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,.18);
-    background:rgba(255,255,255,.06);
-    padding:8px;
-    filter: drop-shadow(0 6px 16px rgba(0,0,0,.38));
-  }
-  .inf-logo img:hover{transform:translateY(-1px)}
-  @media (max-width: 640px){
-    .footer-top-slab,.footer-bottom-slab{padding-left:16px;padding-right:16px}
-    .footer-bottom{justify-content:center}
-    .inf-text{text-align:center}
-    .inf-logo img{height:86px}
-  }
-
-  /* ===== Modals ===== */
-  dialog.policy{
-    border:none;border-radius:14px;padding:0;background:rgba(11,42,61,.96);color:#fff;
-    max-width:780px;width:92%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
-    border: 1px solid var(--line);
-  }
-  dialog.policy::backdrop{ background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
-  .policy-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
-  .policy-body{padding:18px;color:#d9e2ea}
-  .policy-body p{margin:0 0 10px}
-  .policy-body ul{margin:8px 0 12px 18px}
-  .close-btn{background:transparent;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
-
-  dialog.newsletter{
-    border:none;border-radius:16px;padding:30px;background:#0b2a3d;color:#fff;
-    max-width:500px;width:90%;
-    box-shadow:0 20px 60px rgba(0,0,0,0.7);
-    border:1px solid var(--line);
-  }
-  dialog.newsletter::backdrop{ background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
-  .newsletter-header{text-align:center;margin-bottom:20px}
-  .newsletter-header h3{color:var(--sun);font-size:1.8rem;margin-bottom:8px}
-  .newsletter-header p{opacity:0.8;font-size:0.95rem}
-
-  .hs-form-frame .hs-form label{display:block;font-size:14px;color:#d9e2ea;margin:0 0 6px}
-  .hs-form-frame .hs-form input[type="email"]{
-    width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);
-    background:rgba(255,255,255,0.05);color:#fff;outline:none;
-  }
-  .hs-form-frame .hs-form input[type="submit"],
-  .hs-form-frame .hs-form .hs-button{
-    display:inline-block !important;width:100% !important;
-    padding:14px !important;border-radius:10px !important;border:0 !important;
-    background:var(--accent) !important;color:#000 !important;
-    font-weight:800 !important;cursor:pointer !important;margin-top:16px !important;
-    text-transform:uppercase !important;letter-spacing:1px !important;
-    font-family:'Inter', sans-serif !important;
-  }
-  .hs-form-frame .hs-form input[type="submit"]:hover,
-  .hs-form-frame .hs-form .hs-button:hover{
-    background:var(--amber) !important;transform:translateY(-2px);
-  }
-  .hs-form iframe + div, .hs-form .legal-consent-container + div{display:none !important}
-
-  .cta-box{
-    text-align:center;margin-top:40px;padding:40px;
-    background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid var(--line);
-  }
-  .cta-big{
-    background:var(--teal);color:#000;font-size:1.2rem;padding:16px 32px;
-    border-radius:50px;font-weight:800;border:none;cursor:pointer;
-    transition:transform 0.2s ease;
-  }
-  .cta-big:hover{transform:scale(1.05);background:#fff}
-
-  /* ===== Guest reviews ===== */
-  .guest-reviews{padding:clamp(52px,7vw,86px) 0;border-top:1px solid rgba(255,255,255,.1);text-align:center}
-  .guest-reviews-inner{max-width:820px;margin:0 auto;padding:0 20px}
-  .guest-reviews-kicker{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 12px}
-  .guest-reviews h2{font-family:"Playfair Display",Georgia,serif;color:var(--sun);font-size:clamp(2rem,4.5vw,3rem);margin:0 0 12px;line-height:1.15}
-  .guest-reviews-intro{color:#d9e2ea;margin:0 auto 24px;max-width:580px;line-height:1.6}
+:root{--blue:#193dac;--ink:#132447;--paper:#fffaf0;--orange:#ff642f;--line:#d8d7ca;--sun:#ffce65;--pad:max(5vw,calc((100vw - 1360px)/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 Inter,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;padding:0}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #fd752f;outline-offset:4px}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+h2{font-size:clamp(40px,4.35vw,72px);color:var(--blue)}
+img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(90%,1360px);margin-inline:auto}
+.skip{position:fixed;left:12px;top:-90px;background:white;padding:14px;z-index:8}
+.skip:focus{top:12px}
+.mast,.mast nav,.actions,.btn,.film,.caption,.caption>div,.head,.filters,.line,.signup .wrap,.footer-top,.footer-bottom,.footer-bottom-slab,.footer-links,.policy-header{display:flex;align-items:center}
+.mast,.head,.caption,.line,.signup .wrap,.footer-top,.footer-bottom-slab,.policy-header{justify-content:space-between}
+.mast{min-height:88px;gap:22px}
+.brand img{object-fit:contain}
+.mast nav{gap:clamp(20px,3vw,52px);margin-left:auto;margin-right:2vw}
+nav a,.film,.btn,.under,.filters button{font-size:15px;font-weight:700;text-decoration:none}
+nav a:hover,.film:hover,.under:hover{color:var(--blue);text-decoration:underline}
+.btn{justify-content:center;gap:16px;padding:15px 23px;border-radius:40px;background:var(--blue);color:white;line-height:1.3;width:fit-content;white-space:nowrap;transition:background .2s}
+.btn span,.go{font:400 23px/1 Arial}
+.btn:hover{background:#0d287f}
+.mast .btn{padding:11px 20px}
+#toggle,#mobile{display:none}
+.hero{background:#ffebce;display:grid;grid-template-columns:47fr 53fr}
+.pitch{padding:clamp(56px,6.1vw,103px) 2vw clamp(56px,6.1vw,103px) var(--pad);align-self:center}
+.tag{font-size:12px;line-height:1.45;font-weight:800;letter-spacing:.135em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.rule{width:36px;height:3px;background:var(--orange)}
+h1{font-size:clamp(52px,6.64vw,110px);color:var(--blue);line-height:.94;letter-spacing:-.064em;word-spacing:.04em;margin:24px 0 30px;text-wrap:nowrap}
+.dot,.sun{color:var(--orange)}
+.sun{width:1.15em;vertical-align:baseline;transform:rotate(-7deg);margin-left:.04em}
+.intro{max-width:445px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;letter-spacing:-.016em}
+.actions{margin-top:34px;gap:26px;flex-wrap:wrap}
+.film{gap:9px;min-height:44px}
+.scenery{position:relative;isolation:isolate;background:#783f34}
+.scenery img,.scenery:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scenery:after{content:"";background:linear-gradient(transparent 63%,#12193299);pointer-events:none}
+.caption{position:absolute;inset:auto 5% 6%;z-index:1;color:white;font-weight:600;font-size:15px}
+.caption>div{gap:9px}
+.caption button{font:24px Arial;border:1px solid #fffd;width:44px;height:44px;border-radius:50%;background:#14244333}
+.caption button:hover{background:white;color:var(--ink)}
+.block,.guest-reviews{padding-block:clamp(56px,5.5vw,96px)}
+.head{align-items:end;gap:20px;margin-bottom:32px}
+.head .tag,#about .tag{color:#ab3b17;margin-bottom:10px}
+.filters{gap:4px}
+.filters button{min-height:44px;padding:9px 19px;border-radius:30px}
+.filters button:hover{background:#ece8dd}
+.filters button[aria-pressed=true]{background:var(--blue);color:white}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px clamp(20px,2.2vw,38px)}
+.trip-link{display:block;text-decoration:none}
+.cover{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1.52;background:#e5ded0}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.trip-link:hover img{transform:scale(1.04)}
+.status{position:absolute;left:12px;top:12px;background:var(--paper);border-radius:9px;padding:5px 11px;font-weight:bold}
+.line{margin:16px 0 5px;color:var(--blue)}
+.go{font-size:26px}
+.trip h3{font-size:clamp(26px,2.3vw,36px);line-height:1.12;letter-spacing:-.048em}
+.trip-link:hover h3{color:var(--blue)}
+.date{font-weight:700;margin:12px 0 7px;font-size:15px}
+.copy{color:#44506a}
+#about{background:#e5efff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.duo p:not(.tag){max-width:550px;margin:17px 0}
+.under{text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+details{border-top:1px solid #abbddc}
+details:last-child{border-bottom:1px solid #abbddc}
+summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 0;cursor:pointer;font-size:clamp(17px,1.45vw,22px);font-weight:700;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:26px Arial;color:var(--blue)}
+details[open] summary:after{content:"−"}
+.faq details p:not(.tag){margin:0 0 22px}
+.guest-reviews{background:var(--blue);color:white;text-align:center}
+.guest-reviews-inner{width:min(90%,900px);margin:auto}
+.guest-reviews h2{color:#ffe1ac;font-size:clamp(34px,4.3vw,60px);margin-bottom:25px}
+.guest-review-slide{margin:0;align-self:center}
+.guest-review-slide blockquote{font:500 clamp(21px,2vw,31px)/1.42 Georgia,serif;max-width:815px;margin:0 auto 24px}
+.guest-review-name{font-weight:bold}
+.guest-review-stars{color:#ffcf6a;letter-spacing:.15em}
+.guest-review-mark{display:none}
+.signup{padding:64px 0;background:#ffebce}
+.signup .wrap{gap:28px}
+.signup h2{margin:10px 0 14px}
+footer{padding:42px 0;background:var(--paper);font-size:14px}
+.footer-inner{width:min(90%,1360px);margin:auto}
+.footer-top,.footer-links,.footer-bottom-slab,.footer-bottom{flex-wrap:wrap;gap:14px 24px}
+.footer-bottom-slab{border-top:1px solid var(--line);margin-top:25px;padding-top:22px;font-size:13px}
+.footer-bottom{max-width:315px;text-align:right;flex-wrap:nowrap;gap:15px}
+.inf-logo{flex:none;width:65px}
+dialog{border:0;border-radius:16px;background:var(--paper);color:var(--ink);width:min(92%,650px);max-height:86dvh;padding:28px;box-shadow:0 20px 80px #0c193740}
+dialog::backdrop{background:#081535bb}
+.policy-header{gap:15px;font-size:20px;color:var(--blue)}
+.policy-body p{margin:15px 0}
+.policy-body hr{border-color:var(--line)!important}
+.float-badge{padding:4px 8px;border-radius:8px;font-size:14px}
+.close-btn{font-weight:bold;min-height:42px;min-width:42px;color:var(--blue)}
+.newsletter h3{font-size:32px;color:var(--blue);margin-bottom:12px}
+.newsletter-header{margin-bottom:20px}
+.newsletter :is(input[type=email],input[type=text]){padding:12px;border:1px solid #899bb6;border-radius:8px;max-width:100%;font-size:16px}
+.newsletter input[type=submit]{background:var(--blue);color:white;padding:13px 23px;border:0;border-radius:26px;cursor:pointer;font-weight:bold}
+#movie{width:min(94%,1050px);padding:0 18px 18px;background:#101831;text-align:right}
+#movie button{color:white}
+#movie video{max-height:72vh;width:100%}
+@media(min-width:1690px){.hero{grid-template-columns:49fr 51fr}}
+@media(max-width:1050px){.actions{gap:16px}.actions .btn{padding:13px 16px;gap:7px}.film{font-size:14px}.pitch{padding-right:3vw}.tag{font-size:11px}}
+@media(max-width:820px){
+  .mast{min-height:72px;gap:16px}.brand img{width:68px;height:60px}.mast nav{display:none}.mast .btn{margin-left:auto;font-size:14px;padding:10px 15px;gap:9px}
+  #toggle{display:grid;place-items:center;width:44px;height:44px;margin-right:-9px}
+  #mobile{display:grid;padding:0 5% 14px}#mobile a{padding-block:12px;border-top:1px solid var(--line)}
+  .hero{display:flex;flex-direction:column}.pitch{padding:40px 5%;width:100%}h1{font-size:clamp(50px,14vw,88px);margin:17px 0 22px}.intro{max-width:560px}
+  .actions{margin-top:22px;gap:18px}.scenery{height:clamp(260px,62vw,410px)}.caption{bottom:18px;font-size:14px}
+  .head,.signup .wrap{align-items:start;flex-direction:column}.head{margin-bottom:20px}.filters button{font-size:14px;padding:10px 17px}
+  #board{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr;gap:34px}.footer-bottom{text-align:left}
+}
+@media(max-width:590px){#board{grid-template-columns:1fr}.cover{aspect-ratio:1.66}.block,.guest-reviews,.signup{padding-block:44px}.trip h3{font-size:29px}.line{margin:12px 0 3px}.guest-review-controls{gap:5px!important}.footer-links{gap:12px}.film svg{width:28px}.actions{gap:14px}.actions .btn{font-size:14px}.guest-review-dot{min-width:19px!important}.guest-review-dots{gap:1px!important}}
+@media(max-width:379px){.actions{gap:10px}.actions .btn,.film{font-size:13px}.actions .btn{padding-inline:11px}.film{gap:5px}h1{font-size:13.9vw}.filters button{padding-inline:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.btn span,.go {display:inline-block}
+.mast .btn span,.signup .btn span,.go {transform:rotate(-42deg)}
+@media(max-width:365px){.mast{gap:6px}.mast .btn{padding:9px 11px}.actions{gap:8px}.actions .btn{padding-inline:10px}.film svg{width:22px}}
+@media(min-width:821px) and (max-width:970px){.pitch{padding-right:1vw}.actions{gap:10px}.film svg{width:25px}.actions .btn{font-size:14px;padding-inline:12px}}
   .guest-review-widget{display:inline-block;max-width:100%;background:#fff;color:#0b2a3d;border-radius:12px;padding:7px 14px;margin:0 auto 22px;overflow:hidden;pointer-events:none;user-select:none;vertical-align:middle}
   .guest-review-widget *{pointer-events:none!important}
   .guest-review-widget iframe{max-width:100%;border:0;vertical-align:middle}
   .guest-review-widget:not(:has(iframe)):not(:has(a)):not(:has(img)):not(:has(svg)){padding:0;margin:0;background:transparent}
-  .guest-review-shell{position:relative;background:linear-gradient(140deg,rgba(12,186,180,.10),rgba(255,255,255,.035) 50%,rgba(248,192,20,.055));border:1px solid rgba(255,255,255,.17);border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 18px 50px rgba(0,0,0,.2)}
-  .guest-review-mark{font-family:Georgia,serif;font-size:76px;color:var(--teal);line-height:.75;margin:0 0 6px;opacity:.7}
-  .guest-review-slide{margin:0;padding:0 0 15px;align-self:center}
-  .guest-review-slide blockquote{margin:0 auto 22px;max-width:660px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:clamp(1.05rem,2.1vw,1.23rem);line-height:1.75;font-weight:400}
-  .guest-review-name{font-weight:800;font-size:1rem;color:#fff;margin:0}
   .guest-review-stars{color:var(--sun);font-size:1.15rem;letter-spacing:.18em;line-height:1.4;margin-top:5px}
   .guest-review-track.is-ready{display:grid}
   .guest-review-track.is-ready .guest-review-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;pointer-events:none}
@@ -338,73 +156,62 @@
   .guest-review-dot{padding:0;min-width:24px;height:30px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
   .guest-review-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.36);transition:background .2s,transform .2s}
   .guest-review-dot[aria-current="true"]::after{background:var(--sun);transform:scale(1.3)}
-  .guest-review-controls button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-  .guest-review-arrow:hover,.guest-review-pause:hover{background:rgba(255,255,255,.16)}
-  @media(max-width:480px){.guest-review-shell{border-radius:18px;padding:28px 18px}.guest-review-controls{gap:6px}.guest-review-dot{min-width:21px}}
-  @media(prefers-reduced-motion:reduce){.guest-review-track.is-ready .guest-review-slide,.guest-review-dot::after{transition:none}}
-
 </style>
 </head>
-
-<body>
-
-<header class="site-header">
-  <a href="#" class="header-left">
-    <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
-    <div class="logo-word">Nude Beach Trips</div>
-  </a>
-  <button id="navJoin" class="cta">Join the list</button>
+<body id="top">
+<a class="skip" href="#dates">Skip to trips</a>
+<header class="mast wrap">
+  <a class="brand" href="https://nudebeachmap.com" aria-label="Nude Beach Map home"><img src="/assets/nude-beach-map-logo.gif" width="84" height="69" alt="Nude Beach Map"></a>
+  <nav aria-label="Main"><a href="#dates">Trips &amp; events</a><a href="#about">First time?</a><a href="#guest-reviews">Guest reviews</a></nav>
+  <button id="navJoin" class="btn">Get trip updates <span aria-hidden="true">→</span></button>
+  <button id="toggle" aria-controls="mobile" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M2 8h20M2 16h20"/></svg></button>
 </header>
-
-<section class="hero" aria-label="Video hero">
-  <video class="bg" autoplay muted loop playsinline preload="auto" poster="/assets/hero-poster.jpg">
-    <source src="/assets/hero.mp4" type="video/mp4">
-  </video>
-  <img class="poster" src="/assets/hero-poster.jpg" alt="" aria-hidden="true" style="display:none">
-  <div class="overlay"></div>
-  <div class="teal-wash"></div>
-
-  <div class="hero-content">
-    <h1>NUDE BEACH TRIPS</h1>
-    <p class="byline">
-      by
-      <a href="https://nudebeachmap.com" target="_blank" rel="noopener">
-        <img src="/assets/nude-beach-map-logo.gif" alt="Nude Beach Map logo">
-      </a>
-    </p>
-    <div class="stack-rotate" aria-live="polite">
-      <span>RELAX.</span>
-      <span>SUN.</span>
-      <span>SEA.</span>
-    </div>
-    <p style="max-width:740px;margin:14px auto 26px">Small groups, great locations. Zero awkward vibes.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#dates">Trips & Events</a>
-      <a class="btn ghost" href="#about">About</a>
+<nav id="mobile" hidden aria-label="Mobile"><a href="#dates">Trips &amp; events</a><a href="#about">First time?</a><a href="#guest-reviews">Guest reviews</a></nav>
+<main>
+<section class="hero" aria-labelledby="name">
+  <div class="pitch">
+    <p class="tag"><span class="rule"></span> Hosted by Megan &amp; Matt</p>
+    <h1 id="name">Nude Beach<br>Trips<span class="dot">.</span>
+      <svg class="sun" viewBox="0 0 128 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
+        <path d="M34 54a30 30 0 0 1 60 0" fill="currentColor"/>
+        <path d="M8 55q14-6 28 0t28 0 28 0 28 0M20 68q11-5 22 0t22 0 22 0 22 0M64 3v10M39 9l5 9M20 25l9 7M10 42l12 2M88 10l-5 9m24 6-9 7m20 10-12 2"/>
+      </svg>
+    </h1>
+    <p class="intro">Join us for a clothing-optional sauna in Vancouver, a few days on the Mexican coast or an afternoon out on the water.</p>
+    <div class="actions"><a class="btn" href="#dates">See upcoming trips <span aria-hidden="true">↓</span></a>
+    <button class="film" id="film"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 11v14l10-7z" fill="currentColor"/></svg>Watch the film</button></div>
+  </div>
+  <div class="scenery" role="region" aria-label="Places we visit">
+    <img id="scene" src="/assets/Zipo1.jpg" fetchpriority="high" alt="Sunset over the bay at Zipolite">
+    <div class="caption"><div><svg aria-hidden="true" width="19" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.6"/></svg><span id="place" aria-live="polite">Zipolite, Mexico</span></div>
+    <div><button data-step="-1" aria-label="Previous photo">←</button><button data-step="1" aria-label="Next photo">→</button></div></div>
+  </div>
+</section>
+<section id="dates" class="wrap block">
+  <div class="head"><div><p class="tag">On the calendar</p><h2>Trips &amp; events</h2></div>
+    <div class="filters" aria-label="Filter trips by country" role="group" hidden></div>
+  </div>
+  <div id="board" role="list"></div>
+  <noscript><a href="newbienudies.html">Newbie Nudies</a> · <a href="zipolite.html">Zipolite</a> · <a href="harbour-cruise.html">Harbour Cruise</a></noscript>
+</section>
+<section id="about">
+  <div class="wrap duo block">
+    <div><p class="tag">A note from your hosts</p><h2>First time?</h2>
+    <p>We’re Megan and Matt, the couple behind <a href="https://nudebeachmap.com">Nude Beach Map</a>. If you’re wondering whether you’ll be the only one arriving solo or feeling a bit nervous, we’ve heard both questions plenty of times.</p>
+    <p>Come and say hi when you arrive. We’ll introduce you to a few people and show you around.</p>
+    <button class="under" id="respectBadge">Read our respect policy →</button></div>
+    <div class="faq">
+      <details><summary>Can I come on my own?</summary><p>Yes. Solo travellers are welcome. If you’re sharing accommodation, check the room options on the trip page before booking.</p></details>
+      <details><summary>Do I have to get naked?</summary><p>Take it at your own pace. Some venues or parts of a trip may expect nudity. Check the event details so you know what to expect before you join us.</p></details>
+      <details><summary>What about photos?</summary><p>Ask before taking someone’s photo, including anyone in the background. Follow the venue’s rules and respect anyone who wants to stay out of the shot.</p></details>
+      <details><summary>What if my plans change?</summary><p>Check the terms for your event before booking. <button class="under" data-policy>Cancellation &amp; refunds →</button></p></details>
     </div>
   </div>
 </section>
-
-<section id="dates" class="dates section">
-  <div class="wrap">
-    <h2>Upcoming Trips & Events</h2>
-    <p class="lead">From local events to clothing-optional getaways — come hang out with us.</p>
-    <div id="board" class="board" role="list"></div>
-
-    <div class="cta-box">
-      <button id="open-newsletter" class="cta-big">Get on the list</button>
-      <p style="margin-top:12px; font-size: 0.9rem; opacity:0.7">Spots are limited on our trips and events. Unsubscribe anytime.</p>
-    </div>
-  </div>
-</section>
-
-
 <!-- Guest review carousel -->
 <section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-title" data-guest-reviews>
   <div class="guest-reviews-inner">
-    <p class="guest-reviews-kicker">Real people. Real experiences.</p>
-    <h2 id="guest-reviews-title">A Few Words From Our Guests</h2>
-    <p class="guest-reviews-intro">Here’s what people who’ve joined us on our trips and events have had to say.</p>
+    <h2 id="guest-reviews-title">From our guests</h2>
     <div class="guest-review-widget" inert aria-hidden="true">
       <div><script src="https://cdn.wetravel.com/widgets/embed_reviews.js" id="wetravel_review_widget" data-env="https://www.wetravel.com" data-version="v0.3" data-userslug="nude-beach-map" data-uid="2170386" data-showstars="true" data-showcount="false" data-name="WeTravel Review Widget"></script></div>
     </div>
@@ -446,45 +253,9 @@
   </div>
 </section>
 
-<section class="feature" aria-label="Community vibe">
-  <div class="wrap" style="padding:0 20px">
-    <div class="feature-media reveal" role="img" aria-label="Happy group relaxing by the sea" data-reveal>
-      <div class="media-rotator" data-rotator data-interval="3000" aria-hidden="true">
-        <img src="/assets/NBT01.jpg" alt="" class="is-active">
-        <img src="/assets/NBT02.jpg" alt="">
-        <img src="/assets/NBT03.jpg" alt="">
-        <img src="/assets/NBT04.jpg" alt="">
-      </div>
-    </div>
-
-    <div class="float-card reveal" data-reveal>
-      <div class="float-row">
-        <div>
-          <h3>Clothing optional, friendly, naturist.</h3>
-          <p>We keep it laid-back. Clear etiquette, respectful culture, and good humans.</p>
-        </div>
-        <div>
-          <div class="float-badge"><span class="brand-dot" style="background:#0cbab4"></span> Small groups</div><br>
-          <div class="float-badge"><span class="brand-dot" style="background:#f8c014"></span> Beautiful spots</div><br>
-          <button class="float-badge btnlike" id="respectBadge" type="button">
-            <span class="brand-dot" style="background:#e49d25"></span> Respect policy
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="section">
-  <div class="wrap">
-    <h2>About</h2>
-    <p style="max-width:760px;color:#d9e2ea">
-      By <a class="link" href="https://nudebeachmap.com" target="_blank" rel="noopener">Nude Beach Map</a>.
-      Curated trips and events for newbies and naturist experts. Beautiful places, respectful vibes.
-    </p>
-  </div>
-</section>
-
+<section class="signup"><div class="wrap"><div><p class="tag">From Megan &amp; Matt</p><h2>Where to next?</h2><p>Get an email when we announce a new trip or add a date.</p></div><button class="btn" id="open-newsletter">Get trip updates <span aria-hidden="true">→</span></button></div></section>
+</main>
+<dialog id="movie" aria-label="Nude Beach Trips film"><button class="close-btn" data-close="movie">Close</button><video controls playsinline preload="none" src="/assets/hero.mp4" aria-label="Nude Beach Trips"></video></dialog>
 <footer>
   <div class="footer-inner">
     <div class="footer-slab">
@@ -604,10 +375,10 @@
 
 <!-- ===== Newsletter Modal (HubSpot) ===== -->
 <dialog class="newsletter" id="newsletterDialog" aria-label="Join the list">
-  <button class="close-btn" data-close="newsletterDialog" style="float:right; margin-top:-10px;">✕</button>
+  <button class="close-btn" aria-label="Close" data-close="newsletterDialog" style="float:right; margin-top:-10px;">✕</button>
   <div class="newsletter-header">
-    <h3>Join Our Community</h3>
-    <p>Get insider access to the best naturist destinations.</p>
+    <h3>Get trip updates</h3>
+    <p>New trips and event dates, straight to your inbox.</p>
   </div>
   <div id="hubspot-form" class="hs-form-frame"></div>
 </dialog>
@@ -619,90 +390,107 @@
       city: "Vancouver, Canada",
       flagCode: "ca",
       date: "Jan 9 · Feb 20 · Mar 20, 2027",
-      blurb: "Newbie Nudies is back at AetherHaus! Three private clothing-optional sauna sessions from $59, including a special two-hour Farewell to Winter in March.",
-      img: "/assets/Aether02.jpg",
+      heading: "Newbie Nudies",
+      blurb: "Join us at AetherHaus for a private sauna and cold plunge. Choose from three dates, starting at $59 CAD.",
+      img: "/assets/Aether04.webp",
       link: "newbienudies.html"
     },
     {
       city: "Zipolite, Mexico",
       flagCode: "mx",
       date: "Jan 24–28, 2027",
-      blurb: "4 Nights at Mexico's famous clothing-optional beach. Perfect for newbie nudies. Enjoy curated activities or just chill on the beach. You choose!",
-      img: "/assets/zipolite-thumb.jpg",
+      heading: "Zipolite takeover",
+      blurb: "Four nights at BudaMar, right on the beach. Join a group outing or spend the day by the ocean.",
+      img: "/assets/Budamar1.jpg",
       link: "zipolite.html"
     },
     {
       city: "Vancouver, Canada",
       flagCode: "ca",
       date: "Summer 2027 — TBC",
-      blurb: "Vancouver's newest clothing optional cruise. Back for a second year. Relaxed and scenic.",
-      img: "/assets/vancouver-thumb.jpg",
+      heading: "Harbour cruise",
+      blurb: "We’re heading back out on the water. Dates for the 2027 sailing are still to come. Take a look at last summer’s sailing.",
+      img: "/assets/harbour-strip1.jpg",
       link: "harbour-cruise.html"
     }
   ];
 
-  const flagURL = (code) => code ? `https://flagcdn.com/w20/${String(code).toLowerCase()}.png` : "";
-
   const board = document.getElementById('board');
-  if (!trips.length){
-    const soon = document.createElement('div');
-    soon.className='soon';
-    soon.textContent='COMING SOON';
-    board.appendChild(soon);
-  } else {
-    trips.forEach((t,i)=>{
-      const row=document.createElement('div');
-      row.className='row';
-      row.setAttribute('role','listitem');
-
-      const clickable = t.link ? `onclick="window.location='${t.link}'" style='cursor:pointer'` : "";
-
-      const flagImg = t.flagCode
-        ? `<img class="flagimg" src="${flagURL(t.flagCode)}" alt="" aria-hidden="true" loading="lazy" decoding="async">`
-        : ``;
-
-      const parts = String(t.city).split(',').map(s => s.trim()).filter(Boolean);
-      const cityHTML = parts.length >= 2
-        ? `<span class="line">${parts[0]},</span><span class="line">${parts.slice(1).join(', ')}</span>`
-        : `<span class="line">${t.city}</span>`;
-
-      const statusHTML = t.status
-        ? `<div class="trip-status sold-out">${t.status}</div>`
-        : `<div></div>`;
-
-      row.innerHTML=`
-        <div class="city" ${clickable}>
-          <img src="${t.img}" alt="${t.city}" style="height:36px;width:36px;border-radius:6px;vertical-align:middle;object-fit:cover;flex:0 0 auto">
-          <div class="city-text">${cityHTML}${flagImg}</div>
-        </div>
-        ${statusHTML}
-        <div class="date">${t.date}</div>
-        <button class="more" aria-expanded="false" aria-controls="d-${i}">Details</button>
-      `;
-
-      const details=document.createElement('div');
-      details.className='details';
-      details.id=`d-${i}`;
-      details.innerHTML=`
-        <div style="display:grid;gap:12px;grid-template-columns:1fr 2fr;align-items:center">
-          <img src="${t.img}" alt="${t.city}" style="width:100%;border-radius:10px;border:1px solid var(--line)">
-          <div>
-            <p style="margin:0 0 12px">${t.blurb}</p>
-            <a class="btn primary" href="${t.link || '#dates'}">Learn More</a>
-          </div>
-        </div>
-      `;
-
-      board.appendChild(row);
-      board.appendChild(details);
-
-      row.querySelector('.more').addEventListener('click', e=>{
-        const open=row.classList.toggle('open');
-        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    });
+  const filters = document.querySelector('.filters');
+  const destinations = new Map();
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text) el.textContent = text;
+    return el;
   }
-
+  for (const trip of trips) {
+    if (trip.flagCode) destinations.set(trip.flagCode,trip.city.split(',').pop().trim());
+    const item = node('article','trip');
+    item.setAttribute('role','listitem');
+    item.dataset.country = trip.flagCode || '';
+    const link = node('a','trip-link');
+    link.href = trip.link || '#dates';
+    const frame = node('div','cover');
+    const photo = node('img','');
+    photo.src = trip.img;
+    photo.alt = '';
+    photo.loading = 'lazy';
+    frame.append(photo);
+    if (trip.status) frame.append(node('span','status',trip.status));
+    const line = node('div','line');
+    line.append(node('p','tag',trip.city),node('span','go','→'));
+    line.lastChild.setAttribute('aria-hidden','true');
+    link.append(frame,line,node('h3','',trip.heading || trip.city),node('p','date',trip.date),node('p','copy',trip.blurb));
+    item.append(link);
+    board.append(item);
+  }
+  if (!trips.length) board.append(node('p','','New dates coming soon.'));
+  if (destinations.size > 1) {
+    for (const [code,label] of [['','All'],...destinations]) {
+      const filter = node('button','',label);
+      filter.setAttribute('aria-pressed',String(!code));
+      filter.addEventListener('click',()=>{
+        for (const b of filters.children) b.setAttribute('aria-pressed',String(filter===b));
+        for (const row of board.children) row.hidden = !!code && row.dataset.country !== code;
+      });
+      filters.append(filter);
+    }
+    filters.hidden = false;
+  }
+  const mobile = document.getElementById('mobile');
+  const toggle = document.getElementById('toggle');
+  function menu(show) {
+    mobile.hidden = !show;
+    toggle.setAttribute('aria-expanded',String(show));
+  }
+  toggle.addEventListener('click',()=>menu(mobile.hidden));
+  mobile.addEventListener('click',()=>menu(false));
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !mobile.hidden) { menu(false); toggle.focus(); }
+  });
+  const scenes = [
+    ['Zipo1.jpg','Zipolite, Mexico','Sunset over the bay at Zipolite'],
+    ['harbour-strip1.jpg','Vancouver, Canada','Looking out across Vancouver Harbour from the boat'],
+    ['Aether01.jpg','AetherHaus, Vancouver','The plunge pools at AetherHaus']
+  ];
+  let position = 0;
+  document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{
+    position = (position + Number(button.dataset.step) + scenes.length) % scenes.length;
+    const [file,caption,description] = scenes[position];
+    const img = document.getElementById('scene');
+    img.src = '/assets/'+file;
+    img.alt = description;
+    document.getElementById('place').textContent = caption;
+  }));
+  const movie = document.getElementById('movie');
+  const video = movie.querySelector('video');
+  document.getElementById('film').addEventListener('click',()=>{
+    movie.showModal();
+    video.play().catch(()=>{ /* Native controls remain available. */ });
+  });
+  movie.addEventListener('close',()=>video.pause());
+  document.querySelector('[data-policy]').addEventListener('click',()=>openDialog('cancelDialog'));
   function openDialog(id){ document.getElementById(id).showModal(); }
   function closeDialog(id){ document.getElementById(id).close(); }
 
@@ -731,58 +519,17 @@
   newsOpen.addEventListener('click', openNews);
   newsNav.addEventListener('click', (e)=>{ e.preventDefault(); openNews(); });
 
-  const els = document.querySelectorAll('[data-reveal]');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('show');
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold: 0.25});
-  els.forEach(el=> io.observe(el));
 
-  (function waitHS(){
-    if (!window.hbspt || !hbspt.forms) return setTimeout(waitHS, 80);
-    hbspt.forms.create({
-      region: "na1",
-      portalId: "45610755",
-      formId: "d44bc7d9-db7f-4142-93ca-f2f7d1e522e2",
-      target: "#hubspot-form"
-    });
-  })();
-
-  document.addEventListener("DOMContentLoaded", function() {
-    const observer = new MutationObserver(() => {
-      const emailInput = document.querySelector('.hs-form input[type="email"]');
-      if (emailInput && !emailInput.placeholder) emailInput.placeholder = 'you@email.com';
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded',()=>{
+    if (window.hbspt && window.hbspt.forms) {
+      window.hbspt.forms.create({
+        region: "na1", portalId: "45610755", formId: "d44bc7d9-db7f-4142-93ca-f2f7d1e522e2",
+        target: "#hubspot-form"
+      });
+    } else {
+      document.getElementById('hubspot-form').textContent = 'The signup form couldn’t load. Please refresh or check your content blocker.';
+    }
   });
-
-  // ===== NEW: Feature image rotator (NBT01..NBT04) =====
-  (function initRotators(){
-    const rotators = document.querySelectorAll('[data-rotator]');
-    rotators.forEach(rotator => {
-      const imgs = Array.from(rotator.querySelectorAll('img'));
-      if (!imgs.length) return;
-
-      let current = imgs.findIndex(img => img.classList.contains('is-active'));
-      if (current < 0) current = 0;
-      imgs.forEach((img, idx) => img.classList.toggle('is-active', idx === current));
-
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced || imgs.length === 1) return;
-
-      const interval = Math.max(1500, parseInt(rotator.getAttribute('data-interval') || '3000', 10));
-
-      setInterval(() => {
-        imgs[current].classList.remove('is-active');
-        current = (current + 1) % imgs.length;
-        imgs[current].classList.add('is-active');
-      }, interval);
-    });
-  })();
 </script>
 
 <script>
