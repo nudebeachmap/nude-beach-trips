@@ -44,7 +44,7 @@ const TOUR_DATA = [
 
 const MEZCAL_PRICE = 1400;
 const RATE = 0.053129; // Indicative MXN to USD, Nov 3 2026
-const DEADLINE = 'December 15, 2026';
+const DEADLINE = 'December 22, 2026';
 
 const STARTERS = [
   'Lobster bisque',
@@ -106,7 +106,7 @@ try {
 let guestJWT = guestSession?.access_token || '';
 let guestEmail = guestSession?.email || '';
 let signInEmail = '';
-let loginStage = 'login';
+let loginStage = 'signup';
 let matchedBookings = [];
 let selectedBookingId = '';
 
@@ -145,7 +145,7 @@ const displayMain = n =>
     : n;
 
 const deadlinePassed = () =>
-  Date.now() > Date.parse('2026-12-16T05:59:59.999Z');
+  Date.now() > Date.parse('2026-12-23T05:59:59.999Z');
 
 const cleanPhone = x =>
   String(x || '').replace(/[\s().-]/g, '');
@@ -479,7 +479,7 @@ function hero() {
         <div class="hero-meta">
           <span>📍 Buda Mar, Zipolite</span>
           <span>📅 Jan 24–28, 2027</span>
-          <span>⏳ Reply by Dec 15</span>
+          <span>⏳ Reply by Dec 22</span>
         </div>
       </div>
     </section>
@@ -752,7 +752,7 @@ function arrivalStep() {
         ? `
           <div class="notice warm">
             You can return to add your flight details
-            before ${DEADLINE}.
+            through ${DEADLINE}.
           </div>
         `
         : `
@@ -1697,11 +1697,10 @@ function reviewStep() {
     </h2>
 
     <p class="section-subtitle">
-      Check your choices and send everything through
+      Check your choices and submit them
       by <b>${DEADLINE}</b>.
 
-      Return with your email and password to update
-      them before the deadline.
+      You can sign back in and make changes through the end of that day (Zipolite time).
     </p>
 
     <div class="summary-review">
@@ -2281,7 +2280,7 @@ function render() {
 
             <p>
               Thanks for sharing your preferences!
-              Sign in to update them until
+              Sign in to update them through
               ${DEADLINE}.
             </p>
 
@@ -2330,7 +2329,7 @@ function render() {
               locked
                 ? `
                   <div class="error">
-                    The December 15 guest response deadline
+                    The December 22 guest response deadline
                     has passed. Please contact the hosts
                     for changes.
                   </div>
@@ -2799,7 +2798,7 @@ function loginView() {
             ${
               isSaving
                 ? 'Creating account…'
-                : 'Create my account →'
+                : 'Register →'
             }
           </button>
         </form>
@@ -2809,7 +2808,7 @@ function loginView() {
           class="login-change"
           data-auth-stage="login"
         >
-          Already have an account? Sign in
+          Already registered here? Sign in
         </button>
       `
       : loginStage === 'reset-request'
@@ -2895,7 +2894,7 @@ function loginView() {
             class="login-change"
             data-auth-stage="signup"
           >
-            Create an account
+            Register for guest preferences
           </button>
 
           <button
@@ -2909,14 +2908,14 @@ function loginView() {
       `;
 
   const headings = {
-    signup: 'Create your guest account',
+    signup: 'Register for guest preferences',
     'reset-request': 'Reset your password',
     reset: 'Choose a new password'
   };
 
   const subs = {
     signup:
-      'Create an account with your email and a password of your choice. You can return to edit your preferences.',
+      'This portal has a separate login from WeTravel. Use the email from your booking and create a new password here.',
 
     'reset-request':
       'We’ll email a secure password reset link if an account exists for this email.',
@@ -2932,7 +2931,7 @@ function loginView() {
     <main class="container login-layout">
       <section class="main-card login-panel">
         <div class="section-eyebrow">
-          ONE LINK · EVERY BOOKING
+          ZIPOLITE · CONFIRMED GUESTS
         </div>
 
         <h2 class="section-title">
@@ -2945,7 +2944,7 @@ function loginView() {
         <p class="section-subtitle">
           ${
             subs[loginStage] ||
-            'Sign in with your booking email and password to view or update your preferences.'
+            'Use your booking email and the password you created here. Your WeTravel login won’t work here.'
           }
         </p>
 
@@ -2965,9 +2964,8 @@ function loginView() {
         ${content}
 
         <p class="login-footnote">
-          Only for confirmed Nude Beach Trips guests.
-          You can edit your preferences until
-          ${DEADLINE}.
+          You can save and edit your preferences through the end of
+          ${DEADLINE} (Zipolite time).
         </p>
       </section>
     </main>
