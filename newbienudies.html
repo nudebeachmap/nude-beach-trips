@@ -251,6 +251,14 @@ html:has(#album[open]){overflow:hidden}
 .mosaic .shot:nth-child(4) span{font-size:12px;text-align:center}
 .cover{aspect-ratio:1.32}.deck{aspect-ratio:1.24;gap:8px}
 }
+
+/* Discourage casual photo saving without disabling links or swipe gestures. */
+main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 </style>
 </head>
 
@@ -686,6 +694,20 @@ document.querySelectorAll('.faq-header,.accordion-header,.room-media').forEach(e
     if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(index+(dx<0?1:-1));
     start=null;
   });
+})();
+</script>
+
+<script>
+(function () {
+  // Delegation also covers cards rendered after page load.
+  function protectPhoto(event) {
+    if (event.target instanceof Element &&
+        event.target.closest('main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover')) {
+      event.preventDefault();
+    }
+  }
+  document.addEventListener('contextmenu', protectPhoto);
+  document.addEventListener('dragstart', protectPhoto);
 })();
 </script>
 </body>
