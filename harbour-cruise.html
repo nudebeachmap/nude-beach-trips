@@ -221,6 +221,13 @@ main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
   user-select: none;
   -webkit-user-drag: none;
 }
+
+#guest-reviews{background:var(--blue);color:white;text-align:center;padding:clamp(44px,5vw,80px) 5%}
+#guest-reviews h2{color:#ffe1ac;font-size:clamp(36px,4vw,60px);margin:0 0 24px}
+#guest-reviews blockquote{font:normal clamp(20px,1.85vw,28px)/1.48 Georgia,serif;max-width:810px;margin:0 auto 24px;text-wrap:pretty}
+#guest-reviews .guest-review-name{font-weight:800}
+#guest-reviews .guest-review-stars{letter-spacing:.15em;margin:4px 0 10px}
+#guest-reviews .sailing{font-size:13px;color:#fff2d6}
 </style>
 </head>
 
@@ -230,7 +237,7 @@ main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
 <header class="mast wrap">
   <a class="brand" href="index.html"><img src="assets/nude-beach-map-logo.gif" width="84" height="69" alt="Nude Beach Trips home"></a>
   <a href="index.html#dates" class="back">← All trips</a>
-  <nav aria-label="On this page"><a href="#experience">2026 recap</a><a href="#faq">FAQs</a></nav>
+  <nav aria-label="On this page"><a href="#experience">2026 recap</a><a href="#guest-reviews">Guest review</a><a href="#faq">FAQs</a></nav>
   <a class="btn" href="index.html#open-newsletter">Trip updates <span aria-hidden="true">↗</span></a>
 </header>
 <main>
@@ -258,6 +265,13 @@ main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
   <p>Our 2026 sailing sold out. We chartered a boat for the group and brought a DJ along. Once the captain gave the go-ahead, swimsuits were optional. Some people went straight in for a swim. Others stayed on deck to chat.</p>
   <p>We hosted the afternoon the same way we host our beach meetups. You choose what you wear, and everyone respects each other’s privacy.</p>
   <p>— Megan &amp; Matt</p><button type="button" style="margin-top:20px" id="respectBadge" class="float-badge">Our respect policy →</button></div></div></section>
+  <section id="guest-reviews" aria-labelledby="cruise-reviews-title">
+    <h2 id="cruise-reviews-title">From the guests</h2>
+    <figure>
+      <blockquote>“I had an awesome time on the boat, surrounded by spectacular views of nature and wonderfully respectful, free-spirited people. Everyone was so comfortable and welcoming with one another, which made the experience even more enjoyable. Given the chance, I would absolutely do it again. Kudos to the organizers for putting together such a fantastic experience!”</blockquote>
+          <figcaption><div class="guest-review-name">Nyasha H</div><div class="guest-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><div class="sailing">Vancouver Harbour Cruise · August 2026</div></figcaption>
+    </figure>
+  </section>
   <section class="section bg-dark" id="tickets"><div class="wrap text-container"><h2>Coming aboard in 2027?</h2>
   <p>Tickets aren’t on sale yet. Join our email list for the date, departure point and ticket prices when they’re ready.</p>
   <a class="btn" style="margin:24px auto 0" href="index.html#open-newsletter">Get trip updates →</a></div></section>
