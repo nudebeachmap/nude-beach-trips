@@ -179,6 +179,60 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
   .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 40px; cursor: pointer; padding: 20px; user-select: none; }
   .lb-prev { left: 10px; }
   .lb-next { right: 10px; }
+/* Travel photography */
+.lookbook{width:min(90%,1360px);margin:0 auto;padding:clamp(34px,4.5vw,76px) 0}
+.lookbook header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+.lookbook h2{margin:0;font-size:clamp(36px,3.7vw,64px)}
+.lookbook header p,.chapter small{font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#a03814;margin-bottom:10px}
+.lookbook header a{font-weight:700;white-space:nowrap;color:var(--blue)}
+.mosaic{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:2.48;gap:12px}
+.shot{position:relative;display:block;isolation:isolate;min-height:0;min-width:0;overflow:hidden;border-radius:16px;background:#102348;color:#fff;text-align:left;cursor:zoom-in;width:100%;height:100%;border:0;padding:0}
+.shot img,.shot:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .55s ease}
+.shot:after{content:"";background:linear-gradient(transparent 47%,#071324b8);z-index:-1}
+.shot span{position:absolute;bottom:16px;left:18px;right:15px;line-height:1.14;letter-spacing:-.02em;font-size:clamp(15px,1.35vw,22px);font-weight:700}
+.shot b{position:absolute;top:14px;right:14px;border-radius:50%;background:#10234888;font:20px/34px Arial;width:34px;text-align:center}
+.mosaic .shot:first-child,.mosaic .shot:nth-child(2){grid-row:span 2}
+.mosaic .shot:first-child span{font-size:clamp(24px,2.5vw,42px);letter-spacing:-.045em;left:6%;bottom:6%}
+.mosaic .shot:nth-child(4) span{background:var(--paper);color:var(--ink);font-size:14px;right:auto;border-radius:40px;padding:12px 16px}
+.shot:hover img{transform:scale(1.04)}
+html:has(#album[open]){overflow:hidden}
+#album{width:100%;max-width:none;max-height:none;height:100%;margin:0;padding:0;border-radius:0;background:#061328f7;color:white;overscroll-behavior:contain}
+#album[open]{display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:64px 12px 20px}
+#album img{height:100%;width:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+#album button{border:1px solid #ffffff8c;color:white;border-radius:50%;width:44px;height:44px;line-height:1;font-size:24px}
+.alb-close{position:absolute;right:16px;top:10px}
+.alb-foot{width:min(90vw,720px);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:12px}
+.alb-foot small{color:#ffce65;font-weight:bold}
+.cover{aspect-ratio:1.12}
+#about .duo{gap:5%}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.chapter .shot{min-height:clamp(330px,36vw,490px)}
+.chapter h2{text-align:left}
+.chapter .text-container{text-align:left}
+.chapter small{display:block}
+.chapter .panel{padding:0}
+.chapter .bullets{padding-left:18px}
+.chapter .bullets li{padding-left:6px}
+.chapter .bullets li::marker{font-weight:800}
+.day-photo{aspect-ratio:1.65;border-radius:12px;margin:0 0 18px;height:auto}
+.day-photo:after{display:none}
+#experience .hosts-grid{align-items:center}
+#experience .host-img{height:auto}
+.deck{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:34px;aspect-ratio:2.3}
+@media(max-width:900px){
+.mosaic{aspect-ratio:1.8;grid-template-columns:1.4fr 1fr 1fr}
+.chapter{grid-template-columns:1fr;gap:22px}.chapter .shot{order:-1;min-height:0;aspect-ratio:1.6}
+.mosaic .shot:nth-child(4) span{padding:10px 12px}
+}
+@media(max-width:650px){
+.lookbook header{display:block;margin-bottom:18px}.lookbook header a{display:inline-block;margin-top:14px}
+.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:1.4fr 1fr 1fr;aspect-ratio:.72;gap:8px}
+.mosaic .shot:first-child{grid-column:span 2;grid-row:span 1}
+.shot{border-radius:12px}.shot span,.mosaic .shot:nth-child(4) span{bottom:10px;left:10px;right:10px;font-size:14px}
+.shot b{top:8px;right:8px;font-size:17px;width:28px;line-height:28px}
+.mosaic .shot:nth-child(4) span{font-size:12px;text-align:center}
+.cover{aspect-ratio:1.32}.deck{aspect-ratio:1.24;gap:8px}
+}
 </style>
 </head>
 
@@ -204,7 +258,16 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
 <div class="ribbon"><dl class="facts wrap"><div><dt>Dates</dt><dd>Jan 24–28, 2027</dd></div><div><dt>Stay</dt><dd>4 nights</dd></div><div><dt>Hotel</dt><dd>Buda Mar</dd></div><div><dt>Per cabin</dt><dd>From $830</dd></div></dl></div>
 
 
-  <section class="section wrap" id="experience">
+  <section class="lookbook"><header><div><p>Zipolite · Oaxaca</p><h2>Where we’re staying.</h2></div><a href="#pricing">Compare cabins ↓</a></header><div class="mosaic"><button type="button" class="shot " data-photo="assets/Budamar4.avif" data-caption="Buda Mar’s courtyard and pool" aria-label="Enlarge photo — Buda Mar’s courtyard and pool"><img src="assets/Budamar4.avif" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>At Buda Mar</span></button>
+<button type="button" class="shot " data-photo="assets/Zipo4.webp" data-caption="A beach sunset in Zipolite" aria-label="Enlarge photo — A beach sunset in Zipolite"><img src="assets/Zipo4.webp" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>Golden hour</span></button>
+<button type="button" class="shot " data-photo="assets/Budamar2.avif" data-caption="Daybeds facing the ocean" aria-label="Enlarge photo — Daybeds facing the ocean"><img src="assets/Budamar2.avif" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>On the sand</span></button>
+<button type="button" class="shot " data-photo="assets/Budamar7.jpg" data-caption="Beachfront seating at the hotel" aria-label="Enlarge photo — Beachfront seating at the hotel"><img src="assets/Budamar7.jpg" alt="" loading="lazy" decoding="async"><b aria-hidden="true">↗</b><span>All 10 photos</span></button>
+<button hidden data-photo="assets/Budamar1.jpg" data-caption="Coffee table by the pool" type="button">Coffee table by the pool</button>
+<button hidden data-photo="assets/Budamar3.jpg" data-caption="The path through the courtyard" type="button">The path through the courtyard</button>
+<button hidden data-photo="assets/Budamar5.jpg" data-caption="A view of the ocean from the bar" type="button">A view of the ocean from the bar</button>
+<button hidden data-photo="assets/Budamar6.avif" data-caption="Looking out across Zipolite" type="button">Looking out across Zipolite</button>
+<button hidden data-photo="assets/Zipo7.webp" data-caption="The beach in Zipolite" type="button">The beach in Zipolite</button>
+<button hidden data-photo="assets/Zipo1.jpg" data-caption="The coastline at sunset" type="button">The coastline at sunset</button></div></section><section class="section wrap sep" id="experience">
     <div class="text-container">
       <h2>Four nights by the Pacific.</h2>
       
@@ -226,7 +289,7 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
           Join us for a walk to Playa del Amor, or pull up a chair by the pool. You decide how much of the day you spend with the group.
         </p>
         <p style="color:var(--ink); margin-bottom: 20px;">
-          <strong>The Venue: Buda Mar.</strong> A stunning beachfront sanctuary right in the center of the beach, just steps from the main street. Ocean sounds, breakfasts, and zero awkward vibes.
+          <strong>The Venue: Buda Mar.</strong> The hotel sits halfway along the beach, a short walk from the main street. Breakfast is included each morning.
         </p>
         <div class="amenities-grid">
           <div><span class="check">✓</span> Beachfront</div>
@@ -245,39 +308,39 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
   <section class="section bg-dark">
     <div class="text-container wrap">
       <h2>Days in Zipolite</h2>
-      <p style="font-size: 1.1rem; color:var(--ink);">Do everything. Or do nothing. It's up to you.</p>
+      <p style="font-size: 1.1rem; color:var(--ink);">Join us for as much or as little as you like.</p>
       <p style="color:var(--ink); margin-top: 10px;">
-        Here’s what we’ve planned around the hotel and on the beach.
+        
       </p>
 
       <div class="amenities-grid" style="justify-content:center; margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Welcome Dinner</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Budamar5.jpg" alt="Buda Mar’s beachfront bar"><h3 style="font-size:1.1rem; color:var(--ink);">Welcome Dinner</h3>
           <p style="font-size:0.9rem; margin:0;">Kick off the trip with drinks and local food to meet your new friends.</p>
         </div>
 
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Beach Yoga</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Zipo11.jpg" alt="The shoreline at Zipolite"><h3 style="font-size:1.1rem; color:var(--ink);">Beach Yoga</h3>
           <p style="font-size:0.9rem; margin:0;">Morning sessions on the sand to center yourself.</p>
         </div>
 
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Hidden Cove Visit</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Zipo1.jpg" alt="The coves along the Oaxaca coast"><h3 style="font-size:1.1rem; color:var(--ink);">Hidden Cove Visit</h3>
           <p style="font-size:0.9rem; margin:0;">Group walk to the stunning Playa del Amor.</p>
         </div>
 
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Mezcal Tasting</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Zipo4.webp" alt="Sunset in Zipolite"><h3 style="font-size:1.1rem; color:var(--ink);">Mezcal Tasting</h3>
           <p style="font-size:0.9rem; margin:0;">Sample the famous spirit of Oaxaca.</p>
         </div>
 
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Beach Fun</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Zipo7.webp" alt="The long stretch of sand at Zipolite"><h3 style="font-size:1.1rem; color:var(--ink);">Beach Fun</h3>
           <p style="font-size:0.9rem; margin:0;">Learn to surf, play volleyball, or toss a frisbee—all in the buff steps from your room.</p>
         </div>
 
         <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
-          <h3 style="font-size:1.1rem; color:var(--ink);">Relax & Transit</h3>
+          <img class="day-photo" loading="lazy" style="object-fit:cover;width:100%" src="assets/Budamar1.jpg" alt="The pool at Buda Mar"><h3 style="font-size:1.1rem; color:var(--ink);">Spa &amp; transfers</h3>
           <p style="font-size:0.9rem; margin:0;">Massages &amp; Spa available (extra). Airport transfers at group rates.</p>
         </div>
       </div>
@@ -704,24 +767,7 @@ h1{font-size:clamp(50px,14.4vw,82px);max-width:9ch;text-wrap:initial}
     </div>
   </section>
 
-  <section class="marquee-section">
-    <div class="marquee-track">
-<img loading="lazy" src="assets/Zipo1.jpg" alt="">
-<img loading="lazy" src="assets/Budamar1.jpg" alt="">
-<img loading="lazy" src="assets/Zipo2.webp" alt="">
-<img loading="lazy" src="assets/Budamar2.avif" alt="">
-<img loading="lazy" src="assets/Zipo3.jpg" alt="">
-<img loading="lazy" src="assets/Budamar3.jpg" alt="">
-<img loading="lazy" src="assets/Zipo4.webp" alt="">
-<img loading="lazy" src="assets/Budamar4.avif" alt="">
-<img loading="lazy" src="assets/Zipo5.webp" alt="">
-<img loading="lazy" src="assets/Budamar5.jpg" alt="">
-<img loading="lazy" src="assets/Zipo7.webp" alt="">
-<img loading="lazy" src="assets/Budamar6.avif" alt="">
-<img loading="lazy" src="assets/Zipo11.jpg" alt="">
-<img loading="lazy" src="assets/Budamar7.jpg" alt=""></div>
-  </section>
-</main>
+  </main>
 
 <footer>
   <div class="footer-inner">
@@ -1094,6 +1140,47 @@ document.querySelectorAll('.faq-header,.accordion-header,.room-media').forEach(e
   el.addEventListener('click',sync);
   sync();
 });
+</script>
+<dialog id="album" aria-label="Trip photos">
+  <button class="alb-close" type="button" aria-label="Close photos">×</button>
+  <img alt="">
+  <div class="alb-foot"><button type="button" aria-label="Previous photo">←</button><div aria-live="polite"><small></small><p></p></div><button type="button" aria-label="Next photo">→</button></div>
+</dialog>
+<script>
+(()=>{
+  const album=document.getElementById('album');
+  const photo=album.querySelector('img');
+  const [close,prev,next]=album.querySelectorAll('button');
+  const pictures=Array.from(document.querySelectorAll('[data-photo]'));
+  let index=0, start;
+  function show(i){
+    index=(i+pictures.length)%pictures.length;
+    const source=pictures[index];
+    photo.src=source.dataset.photo;
+    photo.alt=source.dataset.caption;
+    album.querySelector('small').textContent=(index+1)+' / '+pictures.length;
+    album.querySelector('p').textContent=photo.alt;
+  }
+  pictures.forEach((item,i)=>item.addEventListener('click',()=>{
+    show(i);
+    album.showModal();
+  }));
+  close.onclick=()=>album.close();
+  prev.onclick=()=>show(index-1);
+  next.onclick=()=>show(index+1);
+  album.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')prev.click();
+    if(e.key==='ArrowRight')next.click();
+  });
+  album.addEventListener('click',e=>{if(e.target===album)album.close()});
+  photo.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  photo.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(index+(dx<0?1:-1));
+    start=null;
+  });
+})();
 </script>
 </body>
 </html>
