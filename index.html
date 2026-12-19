@@ -40,7 +40,7 @@
     background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0));
   }
   .header-left{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-img{height:56px;width:auto;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
+  .logo-img{height:38px;width:auto;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
   .logo-word{font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);font-size:1.1rem}
   .cta{background:var(--accent);color:#000;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
 
@@ -343,24 +343,16 @@
   @media(max-width:480px){.guest-review-shell{border-radius:18px;padding:28px 18px}.guest-review-controls{gap:6px}.guest-review-dot{min-width:21px}}
   @media(prefers-reduced-motion:reduce){.guest-review-track.is-ready .guest-review-slide,.guest-review-dot::after{transition:none}}
 
-.parent-brand-link{display:inline-flex;align-items:center;flex-shrink:0}
-  .parent-brand-link:hover{opacity:.9}
-  .brand-title{display:flex;flex-direction:column;gap:3px;min-width:0}
-  .brand-title .logo-word{text-decoration:none;color:#fff}
-  .brand-byline{font-size:12px;font-weight:700;letter-spacing:.04em;color:#0cbab4;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-  @media(max-width:480px){.logo-img{height:46px}.brand-title .logo-word{font-size:.94rem}.brand-byline{font-size:11px}}
 </style>
 </head>
 
 <body>
 
 <header class="site-header">
-  <div class="header-left">
-    <a href="https://www.nudebeachmap.com/" class="parent-brand-link" aria-label="Visit Nude Beach Map">
-      <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
-    </a>
-    <div class="brand-title"><a href="/" class="logo-word">Nude Beach Trips</a><span class="brand-byline">By Nude Beach Map</span></div>
-  </div>
+  <a href="#" class="header-left">
+    <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
+    <div class="logo-word">Nude Beach Trips</div>
+  </a>
   <button id="navJoin" class="cta">Join the list</button>
 </header>
 
@@ -375,7 +367,8 @@
   <div class="hero-content">
     <h1>NUDE BEACH TRIPS</h1>
     <p class="byline">
-      By <a href="https://nudebeachmap.com" target="_blank" rel="noopener">
+      by
+      <a href="https://nudebeachmap.com" target="_blank" rel="noopener">
         <img src="/assets/nude-beach-map-logo.gif" alt="Nude Beach Map logo">
       </a>
     </p>
