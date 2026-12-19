@@ -71,7 +71,7 @@
     background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);
   }
   .header-left{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-img{height:38px;width:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
+  .logo-img{height:56px;width:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.3)}
   .logo-word{font-weight:800;letter-spacing:.5px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);font-size:1.1rem}
   .cta{
     background:var(--sun);color:#000;
@@ -416,16 +416,24 @@
     .hero-slide{transition:none}
     .faq-body{transition:none}
   }
+.parent-brand-link{display:inline-flex;align-items:center;flex-shrink:0}
+  .parent-brand-link:hover{opacity:.9}
+  .brand-title{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .brand-title .logo-word{text-decoration:none;color:#fff}
+  .brand-byline{font-size:12px;font-weight:700;letter-spacing:.04em;color:#0cbab4;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+  @media(max-width:480px){.logo-img{height:46px}.brand-title .logo-word{font-size:.94rem}.brand-byline{font-size:11px}}
 </style>
 </head>
 
 <body>
 
 <header class="site-header">
-  <a href="/" class="header-left">
-    <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
-    <span class="logo-word">Nude Beach Trips</span>
-  </a>
+  <div class="header-left">
+    <a href="https://www.nudebeachmap.com/" class="parent-brand-link" aria-label="Visit Nude Beach Map">
+      <img src="assets/nude-beach-map-logo.gif" alt="Nude Beach Map" class="logo-img">
+    </a>
+    <div class="brand-title"><a href="/" class="logo-word">Nude Beach Trips</a><span class="brand-byline">By Nude Beach Map</span></div>
+  </div>
   <span class="cta sold-out" aria-label="Vancouver Harbour Cruise 2026 sold out">Sold Out</span>
 </header>
 
