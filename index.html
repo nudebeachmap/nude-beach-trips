@@ -15,14 +15,14 @@
 <script defer src="https://js.hsforms.net/forms/v2.js"></script>
 
 <style>
-:root{--blue:#193dac;--ink:#132447;--paper:#fffaf0;--orange:#ff642f;--line:#d8d7ca;--sun:#ffce65;--pad:max(5vw,calc((100vw - 1360px)/2))}
+:root{--blue:#0cbab4;--ink:#26150e;--paper:#fffaf0;--orange:#f8c014;--line:#d8d7ca;--sun:#f8c014;--pad:max(5vw,calc((100vw - 1360px)/2))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.57 Inter,Arial,sans-serif}
 a{color:inherit;text-underline-offset:4px}
 button{color:inherit;cursor:pointer;background:none;border:0;font:inherit;padding:0}
 button,a{touch-action:manipulation}
-:focus-visible{outline:3px solid #fd752f;outline-offset:4px}
+:focus-visible{outline:3px solid #0cbab4;outline-offset:4px}
 h1,h2,h3,p,figure,blockquote{margin:0}
 h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
 h2{font-size:clamp(40px,4.35vw,72px);color:var(--blue)}
@@ -34,13 +34,13 @@ img,video{display:block;max-width:100%}
 .mast,.mast nav,.actions,.btn,.head,.filters,.line,.signup .wrap,.footer-top,.footer-bottom,.footer-bottom-slab,.footer-links,.policy-header{display:flex;align-items:center}
 .mast,.head,.line,.signup .wrap,.footer-top,.footer-bottom-slab,.policy-header{justify-content:space-between}
 .mast{min-height:88px;gap:22px}
-.brand img{object-fit:contain}
+.brand img{object-fit:contain;width:112px;height:auto}
 .mast nav{gap:clamp(20px,3vw,52px);margin-left:auto;margin-right:2vw}
 nav a,.btn,.under,.filters button{font-size:15px;font-weight:700;text-decoration:none}
 nav a:hover,.under:hover{color:var(--blue);text-decoration:underline}
 .btn{justify-content:center;gap:16px;padding:15px 23px;border-radius:40px;background:var(--blue);color:white;line-height:1.3;width:fit-content;white-space:nowrap;transition:background .2s}
 .btn span,.go{font:400 23px/1 Arial}
-.btn:hover{background:#0d287f}
+.btn:hover{background:#078f8a}
 .mast .btn{padding:11px 20px}
 #toggle,#mobile{display:none}
 /* The poster remains visible until the film can play. */
@@ -117,7 +117,7 @@ dialog::backdrop{background:#081535bb}
 .newsletter :is(input[type=email],input[type=text]){padding:12px;border:1px solid #899bb6;border-radius:8px;max-width:100%;font-size:16px}
 .newsletter input[type=submit]{background:var(--blue);color:white;padding:13px 23px;border:0;border-radius:26px;cursor:pointer;font-weight:bold}
 @media(max-width:820px){
-  .mast{min-height:72px;gap:16px}.brand img{width:68px;height:60px}.mast nav{display:none}.mast .btn{margin-left:auto;font-size:14px;padding:10px 15px;gap:9px}
+  .mast{min-height:72px;gap:16px}.brand img{width:86px;height:auto}.mast nav{display:none}.mast .btn{margin-left:auto;font-size:14px;padding:10px 15px;gap:9px}
   #toggle{display:grid;place-items:center;width:44px;height:44px;margin-right:-9px}
   #mobile{display:grid;padding:0 5% 14px}#mobile a{padding-block:12px;border-top:1px solid var(--line)}
   .hero{min-height:76vh;min-height:clamp(520px,78svh,800px);align-items:end}
@@ -217,7 +217,7 @@ main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
 <body id="top">
 <a class="skip" href="#dates">Skip to trips</a>
 <header class="mast wrap">
-  <a class="brand" href="https://nudebeachmap.com" aria-label="Nude Beach Map home"><img src="/assets/nude-beach-map-logo.gif" width="84" height="69" alt="Nude Beach Map"></a>
+  <a class="brand" href="https://nudebeachmap.com" aria-label="Nude Beach Map home"><img src="/assets/nude-beach-map-logo.gif" width="112" height="92" alt="Nude Beach Map"></a>
   <nav aria-label="Main"><a href="#dates">Trips &amp; events</a><a href="#about">First time?</a><a href="#guest-reviews">Guest reviews</a></nav>
   <button id="navJoin" class="btn">Get trip updates <span aria-hidden="true">→</span></button>
   <button id="toggle" aria-controls="mobile" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -227,12 +227,9 @@ main img, #album img, #lightbox img, .hero-slide, .room-media, .shot, .cover {
 <section class="hero" aria-labelledby="name">
   <video class="splash" id="splash" muted loop playsinline preload="none" poster="/assets/hero-poster.jpg" src="/assets/hero.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="pitch">
-    <p class="tag"><span class="rule"></span> Hosted by Megan &amp; Matt</p>
+    <p class="tag"><span class="rule"></span> By Nude Beach Map</p>
     <h1 id="name">Nude Beach<br>Trips<span class="dot">.</span>
-      <svg class="sun" viewBox="0 0 128 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5">
-        <path d="M34 54a30 30 0 0 1 60 0" fill="currentColor"/>
-        <path d="M8 55q14-6 28 0t28 0 28 0 28 0M20 68q11-5 22 0t22 0 22 0 22 0M64 3v10M39 9l5 9M20 25l9 7M10 42l12 2M88 10l-5 9m24 6-9 7m20 10-12 2"/>
-      </svg>
+      
     </h1>
     <p class="intro">Join us for a clothing-optional sauna in Vancouver, a few days on the Mexican coast or an afternoon out on the water.</p>
     <div class="actions"><a class="btn" href="#dates">See upcoming trips <span aria-hidden="true">↓</span></a>
