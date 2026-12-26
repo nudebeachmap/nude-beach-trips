@@ -44,7 +44,7 @@ const TOUR_DATA = [
 
 const MEZCAL_PRICE = 1400;
 const RATE = 0.053129; // Indicative MXN to USD, Nov 3 2026
-const DEADLINE = 'December 28, 2026';
+const DEADLINE = 'January 2, 2027';
 
 const STARTERS = [
   'Lobster bisque',
@@ -145,7 +145,7 @@ const displayMain = n =>
     : n;
 
 const deadlinePassed = () =>
-  Date.now() > Date.parse('2026-12-29T05:59:59.999Z');
+  Date.now() > Date.parse('2027-01-03T05:59:59.999Z');
 
 const cleanPhone = x =>
   String(x || '').replace(/[\s().-]/g, '');
@@ -479,7 +479,7 @@ function hero() {
         <div class="hero-meta">
           <span>📍 Buda Mar, Zipolite</span>
           <span>📅 Jan 24–28, 2027</span>
-          <span>⏳ Reply by Dec 28</span>
+          <span>⏳ Reply by Jan 2, 2027</span>
         </div>
       </div>
     </section>
@@ -2329,7 +2329,7 @@ function render() {
               locked
                 ? `
                   <div class="error">
-                    The December 28 guest response deadline
+                    The ${DEADLINE} guest response deadline
                     has passed. Please contact the hosts
                     for changes.
                   </div>
